@@ -34,7 +34,7 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,
 nav .wrap{display:flex;gap:6px 20px;align-items:center;padding:12px max(5vw,16px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{color:var(--blue)}
 </style>
-<nav><div class="wrap"><b>Eran Golden</b><a href="#first">Titanium</a><a href="#carrier">Research</a><a href="#peek">PEEK</a><a href="#splint">Splint</a><a href="#question">The question</a><a href="#about">About</a></div></nav>
+<nav><div class="wrap"><b>Eran Golden</b><a href="#guides">Method</a><a href="#first">Titanium</a><a href="#carrier">Research</a><a href="#peek">PEEK</a><a href="#splint">Splint</a><a href="#question">The question</a><a href="#making">Making</a><a href="#about">About</a></div></nav>
 
 <style>
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
@@ -51,6 +51,7 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
   <h1>The plan lives in the computer. The patient lives on the table.</h1>
   <div class="lede">
    <p>I'm a materials engineer. Since 2017 I've worked inside a public hospital in Tel Aviv, turning CT scans into things a surgeon can hold. This page follows one thread through that work: how a printed object learned to fit a body.</p>
+   <p>Everything I've printed is fixed on the day it's made. The body isn't. That gap is the question I'm bringing to the Media Lab.</p>
    <p style="margin:0">At heart, I'm a maker: building in MedTech by day, and with clay, music, food, and wood by night.</p>
   </div>
  </div>
@@ -120,14 +121,25 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
 @media(max-width:600px){.car-media{height:260px}.car-item{flex-basis:86%}.car-item.tall{flex-basis:60%}}
 </style>
 
-<section class="band chap" id="guides"><div class="wrap grid2">
- <div>
-  <div class="when">Where it started</div>
-  <h2>A plan the saw can follow</h2>
+<section class="band chap" id="guides"><div class="wrap">
+ <div class="grid2" style="margin-bottom:32px">
+  <div><div class="when">Where it started: a method</div><h2>A plan the saw can follow, and a plate that finishes it</h2></div>
+  <div>
+   <p>Deformity correction in children was planned on 2D X-rays: software computed the angles to cut, and the surgeon cut freehand. Dr. Roy Gigi had an idea: pre-bend the fixation plate on a printed model of the corrected bone. I turned it into a repeatable engineering process. We plan one wedge that fixes all three planes at once, scan the printed bone with its bent plate, and run the correction backwards in CAD. The guide that comes out carries both the saw slots and the screw holes, so in surgery the plate itself pulls the bone into the planned position.</p>
+   <p>The harder part was changing what counts as correct. The target is no longer an angle measured on an X-ray but a straight mechanical axis in 3D, and the 2D angles were never going to match the 3D ones. Operating time fell from about 126 to 101 minutes, and the method became the hospital's standard.</p>
+  </div>
  </div>
- <div>
-  <p>Limb deformity correction was planned on a 2D X-ray and cut freehand. We moved it to CT: a full 3D model, planning that includes axial rotation, and a printed guide that puts the saw exactly where the plan says. The surgeon kept checking the 3D result against his 2D angles, and they never reconciled. They can't; the 2D measurement is a shadow of the real geometry.</p>
-  <p>It is now the institution's standard of care, published in the Journal of Pediatric Orthopaedics in 2022. Every implant below starts the same way: a guide that carries the plan onto the bone.</p>
+ <div class="viewer" data-case="90335" data-cap="Case 90335 · deformity correction of the tibia" style="height:min(80vh,760px)"><img class="poster" src="posters/90335.webp" alt=""></div>
+ <div class="car" data-label="Case 90335">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="background:#000"><img src="media/90335-plan-1.jpg" alt="Planning: the deformed leg and its mechanical axis" loading="lazy"></div><figcaption>The deformity, and the 16° wedge that corrects it in 3D.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="background:#000"><img src="media/90335-plan-2.jpg" alt="Planning: before and after alignment of the mechanical axis" loading="lazy"></div><figcaption>Before and after: the lower tibia rotates until the mechanical axis is straight.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="background:#fff"><img src="media/90335-plan-3.jpg" alt="The cutting guide on the bone" loading="lazy"></div><figcaption>The guide: both saw cuts, and holes for the plate's screws.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="background:#fff"><img src="media/90335-plan-4.jpg" alt="The plate on the corrected bone" loading="lazy"></div><figcaption>The plate on the corrected bone, and its screws traced back to the guide.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media fit"><img src="media/90335-plate-on-model.jpg" alt="An off-the-shelf plate bent on a printed model of the corrected tibia" loading="lazy"></div><figcaption>An off-the-shelf plate, bent by hand on the printed corrected bone.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media fit" style="background:#000"><img src="media/90335-plate-ct.jpg" alt="CT slice of the printed model with the bent plate" loading="lazy"></div><figcaption>The model and plate are CT-scanned, so the bend comes back into CAD.</figcaption></figure>
+  </div>
  </div>
 </div></section>
 
@@ -136,7 +148,7 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
   <div><div class="when">Titanium, the first implant</div><h2>A fibula that had grown short</h2></div>
   <div>
    <p>Twenty years earlier this patient had a benign tumour removed from the fibula. Over time the bone shortened, the ankle drifted out of alignment, and the pain began. The plan: remove the block of bone that still held cement from that first operation, and replace it with an implant slightly longer than what came out, pushing the foot back to a corrected position.</p>
-   <p>It was the first implant our lab ever designed and the first one I modelled. The fibula carries little weight, which made it the right case to learn on: the tolerances of screw holes, and everything involved in getting titanium printed.</p>
+   <p>It was the first implant our lab ever designed and the first one I modelled. The fibula carries little weight, which made it the right case to learn on: the tolerances of screw holes and the logistics of printing titanium. I came from SolidWorks; here everything had to be built in 3-matic, where it isn't obvious that every feature a surgeon asks for can be modelled. And the surgeons learned they could design an implant in-house instead of choosing from a catalogue.</p>
    <p class="credit">In every titanium case here the clinical decisions are Dr. Solomon Dadia's. They come out of the questions I ask as the person who has to model everything: which side each flange goes on, where each screw can enter. I design the guides, the implant and the models; Sharon-Tuvia prints and finishes the titanium.</p>
   </div>
  </div>
@@ -181,7 +193,8 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
  <div>
   <div class="when">Titanium, a different lattice</div>
   <h2 style="margin-bottom:18px">A lattice that lets tendons glide</h2>
-  <p>Here the lattice changed to a gyroid, a continuous, smooth pore network that we still use today. It appears only at the two junctions with living bone. Everywhere else a polished shell wraps it: the distal tibia has almost no muscle cover, only tendons, and they have to glide over the metal without catching on the struts. An intramedullary nail runs through the core and shares the load.</p>
+  <p>Here the lattice changed to a gyroid, and the reason was the factory, not the body: our manufacturer struggled to remove supports from the earlier lattice, and we were holding costs down. The literature showed the gyroid is common for this use and good for strength, powder removal and support removal. We adopted it without running our own comparison. Every lattice we've used has integrated well, so I suspect lattice type matters less than other parameters. One lattice for every patient is an assumption, not a finding.</p>
+  <p>In this implant the lattice appears only at the two junctions with living bone. Everywhere else a polished shell wraps it: the distal tibia has almost no muscle cover, only tendons, and they have to glide over the metal without catching on the struts. An intramedullary nail runs through the core and shares the load.</p>
   <p>The structure decides where the body is invited in.</p>
  </div>
  <div class="viewer" data-case="90949" data-cap="Case 90949 · distal tibia" style="height:600px"><img class="poster" src="posters/90949.webp" alt=""></div>
@@ -254,20 +267,19 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
 .q{background:#141517;color:#ececee}.q h2{font-size:clamp(32px,4.8vw,56px);max-width:18ch;margin-bottom:26px}.q p{font-size:19px;color:#c9ccd1}
 </style>
 <section class="band real"><div class="wrap">
- <h2>Making it real</h2>
- <p style="margin-top:14px">A device that works once is a demonstration. These are the systems that let the work above run every week inside a public hospital.</p>
+ <h2>Where printing stops</h2>
  <div class="grid4">
-  <div><b>Where printing stops</b><p>We tested every major AR headset for guiding a needle through soft tissue, where no printed guide can hold. None could register to a moving body without an extra CT scan.</p></div>
-  <div><b>ISO 13485</b><p>Led the center's certification for patient-specific implants and instruments, and wrote its quality system.</p></div>
-  <div><b>A case-management system</b><p>Designed on Microsoft 365 with one colleague and no budget. It became the traceability backbone of our certification.</p></div>
-  <div><b>A team of 15</b><p>Researchers, designers, technicians and students, across clinical and technical projects.</p></div>
+  <div><b>Soft tissue</b><p>We tested every major AR headset for guiding a needle through soft tissue, where no printed guide can hold. None could register to a moving body without an extra CT scan.</p></div>
+  <div><b>Rigour</b><p>Everything on this page is made under ISO 13485. I led the center's certification and wrote its quality system.</p></div>
  </div>
 </div></section>
 
 <section class="band q" id="question"><div class="wrap">
  <h2>Everything here was designed for a single moment. The body isn't.</h2>
  <p>A cutting guide serves one cut. An implant is fixed on the day it's printed. The bone around it keeps loading, remodelling and growing, in a young patient for decades.</p>
- <p>I want to build patient-specific objects that keep answering the body after the operation: architectures tuned to how it carries load, materials that change shape, implants that become tissue. That's the question I'm bringing to the Media Lab.</p>
+ <p>I want to build patient-specific objects that keep answering the body after the operation. Three directions come straight out of the cases above:</p>
+ <p>A lattice whose density is set by the patient, from bone quality, age and where it sits along the bone, instead of one lattice for everyone.<br>An implant for a growing child that lengthens with the bone, instead of another operation to lengthen it.<br>An implant that enters through a small opening and unfolds inside the bone to fill the cavity.</p>
+ <p>That's the question I'm bringing to the Media Lab.</p>
 </div></section>
 
 <style>
@@ -280,11 +292,32 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
 .pubs li span{display:block;color:var(--mute);font-size:14px}
 @media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
 </style>
+<section class="band chap" id="making"><div class="wrap">
+ <div class="grid2" style="margin-bottom:8px">
+  <div><div class="when">Outside the hospital</div><h2>The same hands, other materials</h2></div>
+  <div><p>Clay on the wheel, wood in a joinery course, food, and music. The ruler beside every pot is a habit from work.</p><p class="small">More pottery: <a href="https://eranpottery.pages.dev/">eranpottery.pages.dev</a></p></div>
+ </div>
+ <div class="car" data-label="Making">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media"><video src="media/making-wheel.mp4" poster="media/making-wheel.jpg" controls muted playsinline loop preload="none"></video></div><figcaption>Throwing a cylinder.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit"><img src="media/making-mug.jpg" alt="A glazed stoneware mug beside a steel ruler" loading="lazy"></div><figcaption>Mug, stoneware.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit"><img src="media/making-cup.jpg" alt="A glazed cup beside a ruler" loading="lazy"></div><figcaption>Cup.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit"><img src="media/making-vase.jpg" alt="A tall vase with line decoration" loading="lazy"></div><figcaption>Vase.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit"><img src="media/making-bowl.jpg" alt="A shallow bowl with layered glaze" loading="lazy"></div><figcaption>Bowl.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit"><img src="media/making-signature.jpg" alt="The signed base of a bowl" loading="lazy"></div><figcaption>The foot, signed.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media"><img src="media/making-table.jpg" alt="A slim hallway table in solid wood" loading="lazy"></div><figcaption>Hallway table, solid wood.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media"><img src="media/making-table-detail.jpg" alt="Close-up of the table top and leg joint" loading="lazy"></div><figcaption>The top and a leg joint.</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
 <section class="band about" id="about"><div class="wrap">
  <div>
   <img src="media/eran.jpg" alt="Eran Golden holding a titanium implant on a bone model in front of shelves of printed anatomical models">
   <h2 style="margin-bottom:16px">About</h2>
   <p>B.Sc. in Materials Engineering, Ben-Gurion University. CTO and lead engineer of the Levin Center for Surgical Innovation at Tel Aviv Sourasky Medical Center, where I started in 2017 running the 3D-printing lab. My hands-on range covers FDM, SLA and DLP, SLS and MJF, and metal powder-bed fusion.</p>
+  <p>Outside the operating room I also build the systems around it, such as the case-management system our certification runs on, designed on Microsoft 365 with one colleague and no budget.</p>
   <p>As a manager, I bring clarity to complex situations by asking the right questions, filtering signals from noise, and aligning stakeholders around shared priorities. I lead discussions to clear decisions and rigorous execution.</p>
   <p>I've spent my whole career in one hospital. It's where I learned that the hard part of a new technology is rarely the technology.</p>
   <div class="links">
@@ -302,6 +335,7 @@ nav b{margin-right:auto;padding-right:12px}nav a{color:var(--ink);text-decoratio
    <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:Y0pCki6q_DkC">Knee-sparing resection and reconstruction surgery for bone sarcoma using 3D-surgical approach: average of 5-year follow-up</a><span>Benady A., Yehiel N., et al. Medicina, 2025</span></li>
    <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:zYLM7Y9cAGgC">Patient-specific Ti-6Al-4V lattice implants for critical-sized load-bearing bone defects reconstruction</a><span>Benady A., Meyer S.J., Golden E., Dadia S., Levy G.K. Materials &amp; Design, 2023</span></li>
    <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:qjMakFHDy7sC">3D-printed cutting guides for lower limb deformity correction in the young population</a><span>Gigi R., Gortzak Y., et al. Journal of Pediatric Orthopaedics, 2022</span></li>
+   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:_FxGoFyzp5QC">Three-dimensional virtual modeling for lower limb deformity correction over intramedullary nail</a><span>Goetz M., Gortzak Y., et al. Frontiers in Surgery, 2026</span></li>
    <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:u-x6o8ySG0sC">Intercalary and geographic lower limb tumor resections with the use of 3D printed patient specific instruments: when less is more</a><span>Benady A., Meyer J.S., et al. Journal of Orthopaedics, 2022</span></li>
    <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:d1gkVwhDpl0C">In-hospital production of 3D-printed casts for non-displaced wrist and hand fractures</a><span>Factor S., et al. SICOT-J, 2022</span></li>
    <li>Novel hybrid implant technology<span>PCT patent application, co-inventor and mechanical design lead</span></li>
@@ -352,6 +386,11 @@ const V={
   {t:'The plan',d:'The guide that sets the cuts.',show:['all','tib','cut','jig']},
   {t:'Resection',d:'A block is removed to create the defect.',show:['all','tib','cut'],move:['cut']},
   {t:'Reconstruction',d:'The gyroid implant, screws, and an off-the-shelf plate shown at its approximate position.',show:['all','tib','imp','scr','plate'],fade:['tib']}]},
+ '90335':{focus:['fem','dist'],zoom:.95,az:0,el:4,stages:[
+  {t:'The deformity',d:'The lower leg is bent off the mechanical axis (blue).',show:['fem','prox','dist','axis']},
+  {t:'The plan',d:'One wedge that corrects all three planes, and the guide that sets both cuts.',show:['fem','prox','dist','axis','wedge','jig'],fade:['prox','dist']},
+  {t:'The cut',d:'The wedge comes out.',show:['fem','prox','dist','axis','wedge'],move:['wedge']},
+  {t:'The correction',d:'The lower tibia closes the gap and lines up with the axis. The plate, bent by hand on the printed model, is what pulls it here in surgery.',show:['fem','prox','dist','axis','plate'],pose:{dist:1}}]},
  '91668':{focus:['peek'],zoom:.85,az:-95,el:32,stages:[{show:['skull','peek']}]},
  'Splint':{zoom:1,az:30,el:25,stages:[{show:['scan','splint']}]}
 };
@@ -393,7 +432,8 @@ async function boot(el){
    const col=new THREE.Color().setRGB(...m.color,THREE.LinearSRGBColorSpace);
    const mat=new THREE.MeshStandardMaterial({color:col,metalness:m.metal,roughness:m.rough,side:THREE.DoubleSide,transparent:true});
    const mesh=new THREE.Mesh(g,mat);root.add(mesh);
-   P[m.id]={m,mesh,mat,base:col.clone(),op:1,vis:false,cur:{op:0,off:new THREE.Vector3()},tgt:{op:0,off:new THREE.Vector3()}};
+   P[m.id]={m,mesh,mat,base:col.clone(),op:1,vis:false,cur:{op:0,off:new THREE.Vector3(),s:0},tgt:{op:0,off:new THREE.Vector3(),s:0}};
+   if(m.pose){mesh.matrixAutoUpdate=false;P[m.id].pose={q:new THREE.Quaternion(...m.pose.q),p:new THREE.Vector3(...m.pose.p),r:new THREE.Vector3(...m.pose.r)}}
   }
   root.updateMatrixWorld(true);
   const b=new THREE.Box3();(cfg.focus||Object.keys(P)).forEach(id=>P[id]&&b.expandByObject(P[id].mesh));
@@ -430,6 +470,7 @@ async function boot(el){
    for(const id in P){const p=P[id];p.vis=st.show.includes(id);const ghost=(st.ghost||[]).includes(id);
     p.op=ghost?.3:(st.fade||[]).includes(id)?.75:1;p.tgt.op=p.vis?p.op:0;
     p.mat.color.copy(ghost?new THREE.Color(0x8fb1ff):p.base);if(p.vis){p.tgt.off.set(0,0,0);if(dir&&st.move.includes(id))p.tgt.off.copy(dir);if(p.cur.op<.02)p.cur.off.copy(p.tgt.off)}else p.tgt.off.copy(p.cur.off)}
+   for(const id in P)P[id].tgt.s=(st.pose&&st.pose[id])||0;
    sync();if(multi){lbl.replaceChildren(mk('b',null,`${i+1}. ${st.t}`),mk('span',null,st.d));const dots=mk('div','v-dots');cfg.stages.forEach((_,k)=>{const dt=mk('i');if(k===i)dt.className='on';dots.appendChild(dt)});lbl.appendChild(dots);prev.disabled=i===0;next.disabled=i===cfg.stages.length-1}};
   const bar=mk('div','v-steps'),prev=mk('button','v-btn','‹'),next=mk('button','v-btn','›');prev.ariaLabel='Previous step';next.ariaLabel='Next step';
   prev.onclick=()=>si>0&&apply(si-1);next.onclick=()=>si<cfg.stages.length-1&&apply(si+1);
@@ -442,7 +483,7 @@ async function boot(el){
   let first=true,last=performance.now();
   const loop=t=>{requestAnimationFrame(loop);if(!vis)return;const k=still?1:Math.min(1,(t-last)/140);last=t;
    for(const id in P){const p=P[id];p.cur.op+=(p.tgt.op-p.cur.op)*k;p.cur.off.lerp(p.tgt.off,k);
-    p.mesh.visible=p.cur.op>.01;p.mat.opacity=p.cur.op;const solid=p.cur.op>.98;p.mat.transparent=!solid;p.mat.depthWrite=solid;p.mat.side=solid?THREE.DoubleSide:THREE.FrontSide;p.mesh.position.copy(p.cur.off)}
+    p.mesh.visible=p.cur.op>.01;p.mat.opacity=p.cur.op;const solid=p.cur.op>.98;p.mat.transparent=!solid;p.mat.depthWrite=solid;p.mat.side=solid?THREE.DoubleSide:THREE.FrontSide;p.cur.s+=(p.tgt.s-p.cur.s)*k*.6;if(p.pose){const q=new THREE.Quaternion().slerp(p.pose.q,p.cur.s);const M=new THREE.Matrix4().makeTranslation(p.pose.p.x+p.pose.r.x*p.cur.s+p.cur.off.x,p.pose.p.y+p.pose.r.y*p.cur.s+p.cur.off.y,p.pose.p.z+p.pose.r.z*p.cur.s+p.cur.off.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q)).multiply(new THREE.Matrix4().makeTranslation(-p.pose.p.x,-p.pose.p.y,-p.pose.p.z));p.mesh.matrix.copy(M)}else p.mesh.position.copy(p.cur.off)}
    d.position.copy(cam.position).add(new THREE.Vector3(sz,sz,0));ctl.update();r.render(s,cam);if(first){first=false;el.classList.add('live')}};
   requestAnimationFrame(loop);
  }catch(err){msg.textContent='Still image. The 3D view could not start: '+(err&&err.message||err);console.error(err)}
