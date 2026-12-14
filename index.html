@@ -5,20 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eran Golden portfolio</title>
 <meta name="claude:search" content="A one-page research portfolio of patient-specific surgical implants, told as a timeline: titanium lattice implants, a bioactive scaffold study, a PEEK cranial implant and a 3D-printed splint. Each case opens as a 3D model you can rotate, zoom, hide or fade parts in, and step through from before to after surgery, with photo and video carousels. White editorial pages with aluminium-grey model panels and blue guide accents.">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url(lib/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(lib/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(lib/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(lib/fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(lib/fonts/ibm-plex-sans-latin-700-italic.woff2) format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(lib/fonts/GeistMono-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+</style>
 <style>
 /* VOICE hushed and precise: a research portfolio read by an admissions committee
    IDEA a surgical planning report: each case a numbered plan you can step through, layer by layer
    PICTURE real case files as live 3D models, and the implants photographed
    COLOUR white ground, near-black ink, aluminium panels, guide blue as the single accent
-   TYPE Geist 700 titles, Geist 400 text
+   TYPE IBM Plex Sans for titles and text; Geist Mono for the name, labels, captions and counters
    LAYOUT timeline of chapters: text beside model, carousel beneath; phones stack */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121314);--ink:light-dark(#141517,#ececee);--mute:light-dark(#5d6168,#a2a6ad);--panel:light-dark(#e9eaec,#1d1f22);--line:light-dark(#d6d8dc,#2d3034);--blue:light-dark(#1f5bd8,#7aa4ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#121314);--ink:light-dark(#141517,#ececee);--mute:light-dark(#5d6168,#a2a6ad);--panel:light-dark(#e9eaec,#1d1f22);--line:light-dark(#d6d8dc,#2d3034);--blue:light-dark(#1f5bd8,#7aa4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:21px;line-height:1.25}
 p{margin:0 0 14px;max-width:66ch}a{color:var(--blue)}
 .band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
@@ -36,6 +43,46 @@ details.more p{margin:10px 0 0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .pair .car-media{height:360px}.pair figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 @media(max-width:600px){.pair{grid-template-columns:1fr}.pair .car-media{height:300px}}
+</style>
+
+<style>
+/* v6: type, alignment, frames */
+nav .wrap{max-width:1240px;margin:0 auto;padding:8px 0;width:calc(100% - 2*max(5vw,16px))}
+nav b{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:14px;padding-left:0}
+.when{font-family:'Geist Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--blue);display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.when .n{border:1px solid currentColor;padding:1px 7px;letter-spacing:.04em}
+.car-item figcaption,.cnt,.pair figcaption,.photo figcaption{font-family:'Geist Mono',ui-monospace,monospace;font-size:12.5px;letter-spacing:.01em}
+.stats{display:flex!important;justify-content:space-between;gap:24px}
+.stats>div{min-width:0}.stats span{white-space:nowrap;display:block}
+.chap .grid2{align-items:start}
+h2 em{font-style:italic}
+.car-item,.car-item.tall{flex:0 0 auto;width:auto}
+.car-media,.car-media.fit{background:none;height:340px;width:auto;border-radius:12px}
+.car-media img,.car-media video{width:100%;height:100%;object-fit:cover;display:block}
+.car-item figcaption{width:0;min-width:100%}
+.pair .car-media{height:440px;width:auto;max-width:100%}
+.photo{margin:0}.photo img{display:block;width:100%;height:auto;border-radius:14px}.photo figcaption{color:var(--mute);margin-top:10px}
+.credit{border-left:0;padding-left:0;font-size:14px}
+.about-hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;justify-content:flex-end;padding:56px max(5vw,16px);overflow:hidden;border-top:1px solid var(--line)}
+.about-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 15%}
+.about-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--bg) 82%,transparent) 55%,var(--bg) 78%)}
+.about-card{position:relative;z-index:1;width:min(520px,100%);margin-right:max(0px,calc((100vw - 1240px)/2 - 5vw))}
+.about-card p{max-width:none}
+.pubs .au{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.pubs .au .me{color:var(--ink);font-size:15.5px;font-weight:700}
+.credits ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:90ch}
+.credits li{font-size:15px;color:var(--mute)}.credits b{color:var(--ink);font-weight:600}
+.phone-note{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.phone-note[hidden]{display:none}
+.phone-note button{margin-left:auto;background:none;border:0;color:inherit;font-size:18px;min-width:36px;min-height:36px;cursor:pointer}
+@media(max-width:760px){
+ .stats{flex-wrap:wrap}.stats>div{flex:1 1 40%}.stats span{white-space:normal}
+ .about-hero{display:block;padding:0;min-height:0}
+ .about-hero>img{position:static;height:auto;aspect-ratio:2400/1600}
+ .about-hero:after{display:none}
+ .about-card{width:auto;margin:0;padding:28px max(5vw,16px)}
+}
+@media(max-width:600px){.car-media,.car-media.fit{height:240px}}
 </style>
 </head>
 <body>
@@ -58,7 +105,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 
 <style>
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:start;margin-bottom:28px}
-.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:12ch}
+.hero h1{font-size:clamp(40px,6vw,74px);max-width:none}
 .hero .lede{font-size:18px;color:var(--mute);margin:0}
 .hero img{display:block;width:100%;height:min(56vh,560px);object-fit:cover;border-radius:14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:20px;margin-top:28px}
@@ -68,7 +115,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 </style>
 <header class="band hero"><div class="wrap">
  <div class="top">
-  <h1>Before I build, I ask.</h1>
+  <h1>Before I build,<br>I ask.</h1>
   <div class="lede">
    <p>Most of my work started with a question someone in the room hadn't asked yet. Each section below begins with one.</p>
    <p>I'm a materials engineer. Since 2017 I've worked inside a public hospital in Tel Aviv, turning CT scans into things a surgeon can hold.</p>
@@ -144,21 +191,21 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="guides"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">Deformity correction · Tibia</div>
+   <div class="when"><span class="n">01</span>Deformity correction · Tibia</div>
    <h2 style="margin-bottom:18px">Why do you care about the angle?</h2>
    <p>Because the goal is a straight mechanical axis, not an angle. Dr. Roy Gigi had an idea: pre-bend the fixation plate on a printed model of the corrected bone. I turned it into a repeatable process. One wedge corrects all three planes at once. The printed bone and its bent plate are scanned, and the correction is run backwards in CAD, so the guide carries both the saw slots and the screw holes. In surgery, the plate itself pulls the bone into place.</p><p>Operating time fell from about 126 to 101 minutes, and the method became the hospital's standard.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>Deformity correction in children used to be planned on 2D X-rays and cut freehand. I asked Dr. Gigi that question while he kept checking our 3D plan against the angles his 2D software gave him. 2D angles were never going to match a 3D correction. Changing what counts as correct was the hardest part.</p></details>
   </div>
   <div class="viewer" data-case="90335" data-cap="Deformity correction of the tibia" style="height:640px"><img class="poster" src="posters/90335.webp" alt=""></div>
  </div>
- <div class="pair"><figure class="pair-item"><div class="car-media fit"><img src="media/90335-plate-on-model.jpg" alt="An off-the-shelf plate bent on a printed model of the corrected tibia" loading="lazy"></div><figcaption>An off-the-shelf plate, bent by hand on the printed corrected bone.</figcaption></figure><figure class="pair-item"><div class="car-media fit" style="background:#000"><img src="media/90335-plate-ct.jpg" alt="CT slice of the printed model with the bent plate" loading="lazy"></div><figcaption>The model and plate are CT-scanned, so the bend comes back into CAD.</figcaption></figure></div>
+ <div class="pair"><figure class="pair-item"><div class="car-media fit" style="aspect-ratio:576/1024"><img src="media/90335-plate-on-model.jpg" alt="An off-the-shelf plate bent on a printed model of the corrected tibia" loading="lazy"></div><figcaption>An off-the-shelf plate, bent by hand on the printed corrected bone.</figcaption></figure><figure class="pair-item"><div class="car-media fit" style="aspect-ratio:537/848"><img src="media/90335-plate-ct.jpg" alt="CT slice of the printed model with the bent plate" loading="lazy"></div><figcaption>The model and plate are CT-scanned, so the bend comes back into CAD.</figcaption></figure></div>
 </div></section>
 
 <section class="band chap" id="first"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">Titanium · The first implant</div>
+   <div class="when"><span class="n">02</span>Titanium · The first implant</div>
    <h2 style="margin-bottom:18px">Why print an implant at all?</h2>
-   <p>Because no catalogue had this one. Twenty years after a benign tumour was removed from the fibula, the bone had shortened and the ankle had drifted out of line. We removed the block that still held the old cement and replaced it with an implant slightly longer than what came out, pushing the foot back into place.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>It was the first implant our lab designed and the first one I modelled. The fibula carries little weight, so it was the right case to learn on: screw-hole tolerances and the logistics of printing titanium. I came from SolidWorks; here everything had to be built in 3-matic, where it isn't obvious that every feature a surgeon asks for can be modelled. And the surgeons learned they could design an implant in-house instead of choosing from a catalogue.</p></details><p class="credit">In every titanium case here the clinical decisions are Dr. Solomon Dadia's. They come out of the questions I ask as the person who has to model everything. I design the guides, the implant and the models; Sharon-Tuvia prints and finishes the titanium.</p>
+   <p>Because no catalogue had this one. Twenty years after a benign tumour was removed from the fibula, the bone had shortened and the ankle had drifted out of line. We removed the block that still held the old cement and replaced it with an implant slightly longer than what came out, pushing the foot back into place.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>It was the first implant our lab designed and the first one I modelled. The fibula carries little weight, so it was the right case to learn on: screw-hole tolerances and the logistics of printing titanium. I came from SolidWorks; here everything had to be built in 3-matic, where it isn't obvious that every feature a surgeon asks for can be modelled. And the surgeons learned they could design an implant in-house instead of choosing from a catalogue.</p></details>
   </div>
   <div class="viewer" data-case="00270" data-cap="Lateral malleolus" style="height:600px"><img class="poster" src="posters/00270.webp" alt=""></div>
  </div>
@@ -167,25 +214,25 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="weight"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">Titanium · First in weight-bearing bone</div>
+   <div class="when"><span class="n">03</span>Titanium · First in weight-bearing bone</div>
    <h2 style="margin-bottom:18px">Why does it need a lattice?</h2>
-   <p>Not to carry the weight. The octet-truss lattice is there for bone to grow into. A Y-shaped frame carries each step into the medullary canal, checked with finite-element analysis.</p><p>It was our first implant in bone that carries the body's full weight, and a Design Award finalist at the <a href="https://formnext.mesago.com/frankfurt/en/expo/program/award.html#design">Formnext Awards 2026</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>This patient has been followed by the department since he was young. Years earlier his tumour was removed and the gap filled with donor bone, which never fully united. At 20 the donor bone was replaced with titanium, just below the knee, keeping his own joint.</p><p>The flanges are highly polished so they don't irritate the soft tissue over them. The last video in the carousel is the same patient, after recovery.</p></details>
+   <p>Not to carry the weight. The stochastic lattice is there for bone to grow into. A Y-shaped stem carries each step into the canal of the tibia, and flanges wrap its top surface. Both were checked with finite-element analysis.</p><p>It was our first implant in bone that carries the body's full weight, and a Design Award finalist at the <a href="https://formnext.mesago.com/frankfurt/en/expo/program/award.html#design">Formnext Awards 2026</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>This patient has been followed by the department since he was young. Years earlier his tumour was removed and the gap filled with donor bone, which never fully united. At 20 the donor bone was replaced with titanium, just below the knee, keeping his own joint.</p><p>The flanges are highly polished so they don't irritate the soft tissue over them. The last video in the carousel is the same patient, after recovery.</p></details>
   </div>
   <div class="viewer" data-case="90550" data-cap="Proximal tibia" style="height:600px"><img class="poster" src="posters/90550.webp" alt=""></div>
  </div>
  <div class="car" data-label="Weight-bearing implant">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
-   <figure class="car-item"><div class="car-media fit"><img src="media/90550-model.jpg" alt="Printed bone models: the tumour in red, and the planned implant" loading="lazy"></div><figcaption>Planning models: the tumour in red, and the implant in place of the resected bone.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/90550-implant-1.jpg" alt="The titanium implant with its stem" loading="lazy"></div><figcaption>The implant: lattice body, polished flanges, a stem into the canal.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/90550-implant-2.jpg" alt="Side view of the implant" loading="lazy"></div><figcaption>Lattice where bone should grow in, smooth metal where screws and soft tissue meet it.</figcaption></figure>
-   <figure class="car-item gfx"><div class="car-media"><video src="media/90550-cutting-with-guide.mp4" poster="media/90550-cutting-with-guide.jpg" controls muted playsinline preload="none"></video><button class="warn" type="button"><span><b>Surgical video</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>Cutting along the printed guide.</figcaption></figure>
-   <figure class="car-item gfx"><div class="car-media"><img src="media/90550-guide-surgery.jpg" alt="The printed guide placed on the exposed tibia" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>The guide seated on the bone.</figcaption></figure>
-   <figure class="car-item"><div class="car-media"><img src="media/90550-in-the-or.jpg" alt="The implant held up in the operating room" loading="lazy"></div><figcaption>In the operating room, before implantation.</figcaption></figure>
-   <figure class="car-item gfx"><div class="car-media"><img src="media/90550-implant-in-place.jpg" alt="The implant in place in the leg" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>The implant in place under the knee.</figcaption></figure>
-   <figure class="car-item gfx"><div class="car-media"><img src="media/90550-fixation.jpg" alt="Screws being driven through the implant flange" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>Fixing the flange with screws.</figcaption></figure>
-   <figure class="car-item tall gfx"><div class="car-media"><img src="media/90550-fixation-2.jpg" alt="Close view of fixation" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>The lattice against the patient's own bone.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media"><video src="media/90550-wakeboarding.mp4" poster="media/90550-wakeboarding.jpg" controls muted playsinline preload="none"></video></div><figcaption>After recovery. Shared with the patient's full consent.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1065"><img src="media/90550-model.jpg" alt="Printed bone models: the tumour in red, and the planned implant" loading="lazy"></div><figcaption>Planning models: the tumour in red, and the implant in place of the resected bone.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1065"><img src="media/90550-implant-1.jpg" alt="The titanium implant with its stem" loading="lazy"></div><figcaption>The implant: lattice body, polished flanges, a stem into the canal.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1065"><img src="media/90550-implant-2.jpg" alt="Side view of the implant" loading="lazy"></div><figcaption>Lattice where bone should grow in, smooth metal where screws and soft tissue meet it.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1280/720"><video src="media/90550-cutting-with-guide.mp4" poster="media/90550-cutting-with-guide.jpg" controls muted playsinline preload="none"></video><button class="warn" type="button"><span><b>Surgical video</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>Cutting along the printed guide.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1600/1066"><img src="media/90550-guide-surgery.jpg" alt="The printed guide placed on the exposed tibia" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>The guide seated on the bone.</figcaption></figure>
+   <figure class="car-item"><div class="car-media" style="aspect-ratio:1600/1066"><img src="media/90550-in-the-or.jpg" alt="The implant held up in the operating room" loading="lazy"></div><figcaption>In the operating room, before implantation.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1600/1066"><img src="media/90550-implant-in-place.jpg" alt="The implant in place in the leg" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>The implant in place under the knee.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1600/1066"><img src="media/90550-fixation.jpg" alt="Screws being driven through the implant flange" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>Fixing the flange with screws.</figcaption></figure>
+   <figure class="car-item tall gfx"><div class="car-media" style="aspect-ratio:1400/1553"><img src="media/90550-fixation-2.jpg" alt="Close view of fixation" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>The lattice against the patient's own bone.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:480/848"><video src="media/90550-wakeboarding.mp4" poster="media/90550-wakeboarding.jpg" controls muted playsinline preload="none"></video></div><figcaption>After recovery. Shared with the patient's full consent.</figcaption></figure>
   </div>
  </div>
  <div class="stats" style="border-block:1px solid var(--line);padding:22px 0;margin-top:40px">
@@ -199,8 +246,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="gyroid"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">Titanium · Gyroid lattice</div>
-   <h2 style="margin-bottom:18px">When doesn't it need a lattice?</h2>
+   <div class="when"><span class="n">04</span>Titanium · Gyroid lattice</div>
+   <h2 style="margin-bottom:18px">When does it <em>not</em> need a lattice?</h2>
    <p>Where tendons have to glide over it. The distal tibia has almost no muscle cover, so the lattice appears only where the implant meets living bone, and a polished shell wraps everything in between. A nail through the core shares the load.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>Here the lattice also changed to a gyroid, and the reason was the factory, not the body: our manufacturer struggled to remove supports from the earlier lattice, and we were holding costs down. The literature showed the gyroid is common for this use and good for strength, powder removal and support removal. We adopted it without running our own comparison. Every lattice we've used has integrated well, so I suspect lattice type matters less than other parameters.</p><p>One lattice for every patient is an assumption, not a finding.</p></details>
   </div>
   <div class="viewer" data-case="90949" data-cap="Distal tibia" style="height:600px"><img class="poster" src="posters/90949.webp" alt=""></div>
@@ -216,27 +263,27 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="carrier"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">Research and patent · Sheep trial</div>
-   <h2 style="margin-bottom:18px">Can the implant coax bone in?</h2>
-   <p>With help. Bone grows into our lattices in the first millimetres where they meet healthy bone. The question was whether we could make that more reliable. Dr. Lihi Adler-Abramovich's laboratory at Tel Aviv University developed a hydrogel that signals bone cells to attach and multiply. Filled into the same gyroid lattice and tested in rabbits, it about doubled the bone inside the lattice.</p><h3 style="margin-top:24px">Bone inside the lattice, 8 weeks</h3>
+   <div class="when"><span class="n">05</span>Research and patent · Sheep trial</div>
+   <h2 style="margin-bottom:18px">Can we help bone grow in faster?</h2>
+   <p>Bone grows into our lattices in the first millimetres where they meet healthy bone. The question was whether we could speed that up and encourage it, so that it reliably happens and the patient recovers sooner. Dr. Lihi Adler-Abramovich's laboratory at Tel Aviv University developed a cell-free scaffold, a peptide and hyaluronic acid hydrogel that bone cells attach to. Filled into the same gyroid lattice and tested in rabbits, it about doubled the bone inside the lattice.</p><h3 style="margin-top:24px">Bone inside the lattice, 8 weeks</h3>
    <div class="bars">
     <div class="bar"><span>Titanium alone</span><i style="width:42%"></i><em>21%</em></div>
     <div class="bar"><span>Dried scaffold</span><i style="width:65%"></i><em>32.3%</em></div>
     <div class="bar hi"><span>Hydrogel</span><i style="width:88%"></i><em>43.8%</em></div>
    </div>
-   <p class="small">Rattner N., et al., Advanced Healthcare Materials, 2026.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>The combination of the structural design and the bioactive filling is the subject of a PCT patent application. I'm a co-inventor and led its mechanical design. I designed the titanium implants for the study and for the large-animal trial now under way in sheep, which uses the same gyroid lattice in load-bearing bone. The sheep results are not yet published.</p></details><p class="credit">The hydrogel and the study are the work of Dr. Lihi Adler-Abramovich's Laboratory of Bioinspired Materials, Tel Aviv University. First author: Noam Rattner. Co-authors include Dr. Solomon Dadia and me.</p>
+   <p class="small">Rattner N., et al., Advanced Healthcare Materials, 2026.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>The combination of the structural design and the bioactive filling is the subject of a PCT patent application. I'm a co-inventor and led its mechanical design. I designed the titanium implants for the study and for the large-animal trial now under way in sheep, which uses the same gyroid lattice in load-bearing bone. The sheep results are not yet published.</p></details><p class="credit">The hydrogel and the study are the work of Dr. Lihi Adler-Abramovich's laboratory, Tel Aviv University.</p>
   </div>
   <div class="viewer" data-case="0527" data-cap="Sheep trial implant" style="height:520px"><img class="poster" src="posters/0527.webp" alt=""></div>
  </div>
  <div class="car" data-label="Research">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
-   <figure class="car-item" style="flex-basis:min(92%,900px)"><div class="car-media fit" style="background:#fff"><img src="media/paper-fig1.jpg" alt="Figure 1 of the paper: the gyroid implant, how the hydrogel is introduced, and microscopy of the filled lattice" loading="lazy"></div><figcaption>Figure 1 from Rattner N., Perlis V., Golden E., et al., "3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction," Advanced Healthcare Materials, 2026, <a href="https://doi.org/10.1002/adhm.202505131">doi:10.1002/adhm.202505131</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
-   <figure class="car-item" style="flex-basis:min(92%,860px)"><div class="car-media fit" style="background:#fff"><img src="media/0527-gel.jpg" alt="Gyroid implants for the sheep trial before and after the hydrogel is applied" loading="lazy"></div><figcaption>Implants for the sheep trial, before and after the laboratory's hydrogel is applied.</figcaption></figure>
-   <figure class="car-item tall gfx"><div class="car-media"><img src="media/0527-implant-and-block.jpg" alt="The removed bone block beside the coated implant" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>The removed block of bone beside the coated implant that replaces it.</figcaption></figure>
-   <figure class="car-item gfx"><div class="car-media"><img src="media/0527-surgery.jpg" alt="The coated implant placed in the sheep tibia" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>The implant in place in the tibia.</figcaption></figure>
-   <figure class="car-item gfx"><div class="car-media"><img src="media/0527-plate.jpg" alt="The side plate fixed over the implant" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>An off-the-shelf plate, bent to the bone, adds strength from the side.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media fit" style="background:#111"><img src="media/0527-xray.jpg" alt="X-ray of the implant with the plate and screws" loading="lazy"></div><figcaption>X-ray after surgery.</figcaption></figure>
+   <figure class="car-item" style="flex-basis:min(92%,900px)"><div class="car-media fit" style="aspect-ratio:2000/1054"><img src="media/paper-fig1.jpg" alt="Figure 1 of the paper: the gyroid implant, how the hydrogel is introduced, and microscopy of the filled lattice" loading="lazy"></div><figcaption>Figure 1 from Rattner N., Perlis V., Golden E., et al., "3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction," Advanced Healthcare Materials, 2026, <a href="https://doi.org/10.1002/adhm.202505131">doi:10.1002/adhm.202505131</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+   <figure class="car-item" style="flex-basis:min(92%,860px)"><div class="car-media fit" style="aspect-ratio:1800/890"><img src="media/0527-gel.jpg" alt="Gyroid implants for the sheep trial before and after the hydrogel is applied" loading="lazy"></div><figcaption>Implants for the sheep trial, before and after the laboratory's hydrogel is applied.</figcaption></figure>
+   <figure class="car-item tall gfx"><div class="car-media" style="aspect-ratio:1100/1467"><img src="media/0527-implant-and-block.jpg" alt="The removed bone block beside the coated implant" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>The removed block of bone beside the coated implant that replaces it.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1600/1200"><img src="media/0527-surgery.jpg" alt="The coated implant placed in the sheep tibia" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>The implant in place in the tibia.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1600/1200"><img src="media/0527-plate.jpg" alt="The side plate fixed over the implant" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>An off-the-shelf plate, bent to the bone, adds strength from the side.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1100/1109"><img src="media/0527-xray.jpg" alt="X-ray of the implant with the plate and screws" loading="lazy"></div><figcaption>X-ray after surgery.</figcaption></figure>
   </div>
  </div>
 </div></section>
@@ -244,9 +291,9 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="peek"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">PEEK · The newest capability</div>
-   <h2 style="margin-bottom:18px">Why make it ourselves?</h2>
-   <p>Because ordering one took weeks, so surgeons mostly used titanium mesh. We became the first hospital in Israel to print PEEK skull implants in-house. About 60 patients have received one.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>I learned the machine, built the infrastructure around it and wrote the quality system that certifies it. The implant restores the shape of the skull exactly where the bone was lost.</p></details>
+   <div class="when"><span class="n">06</span>PEEK · The newest capability</div>
+   <h2 style="margin-bottom:18px">Why print skull implants in the hospital?</h2>
+   <p>So the surgeon can be part of the design. With the printer in the hospital, the surgeon plans the implant with us and can change it freely, instead of choosing from what a supplier offers. It also removed a wait of weeks that had pushed surgeons toward titanium mesh.</p><p>We became the first hospital in Israel to print PEEK skull implants in-house. About 60 patients have received one.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>I learned the machine, built the infrastructure around it and wrote the quality system that certifies it. The implant restores the shape of the skull exactly where the bone was lost.</p></details>
   </div>
   <div class="viewer" data-case="91668" data-cap="Cranial implant, PEEK" style="height:520px"><img class="poster" src="posters/91668.webp" alt=""></div>
  </div>
@@ -255,9 +302,9 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="splint"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when">Printed splint · From a scan of the hand</div>
+   <div class="when"><span class="n">07</span>Printed splint · From a scan of the hand</div>
    <h2 style="margin-bottom:18px">Can we finally get rid of plaster?</h2>
-   <p>For non-displaced wrist and hand fractures, yes. We scan the hand, model a fitted splint in minutes and print it the same day. The scan in this model is my own hand.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>A plaster cast is heavy, itchy, and you can't shower in it. I recruited a hand surgeon to lead the clinical pilot and ran the IRB-approved study on 21 patients myself, published in SICOT-J in 2022. Then I wrote it up so new staff could run it without me.</p></details>
+   <p>For non-displaced wrist and hand fractures, yes. We scan the hand, model a fitted splint in minutes and print it the same day. The scan in this model is my own hand.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>A plaster cast is heavy, itchy, and you can't shower in it. The pilot ran with a hand surgeon in an IRB-approved study of 20 patients (SICOT-J, 2022). Turning it into a service meant deciding who does what, when a doctor joins, where each part of the service sits, and how patients book a slot, along with the business model.</p></details>
   </div>
   <div class="viewer" data-case="Splint" data-cap="Splint fitted to a scan of my own hand" style="height:480px"><img class="poster" src="posters/Splint.webp" alt=""></div>
  </div>
@@ -269,10 +316,15 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 .grid4 b{display:block;font-size:18px;margin-bottom:6px}.grid4 p{font-size:15px;color:var(--mute);margin:0}
 .q{background:#141517;color:#ececee}.q h2{font-size:clamp(32px,4.8vw,56px);max-width:18ch;margin-bottom:26px}.q p{font-size:19px;color:#c9ccd1}
 </style>
-<section class="band chap" id="xr"><div class="wrap grid2">
- <div><div class="when">Augmented reality · Soft tissue</div><h2>How do you follow a plan where a guide can't hold?</h2></div>
- <div>
-  <p>We haven't found a way yet. A printed guide needs bone to sit on. We tested every major AR headset in our own operating room, and none could register the plan to a moving body without an extra CT scan.</p>
+<section class="band chap" id="xr"><div class="wrap">
+ <div class="grid2">
+  <div>
+   <div class="when"><span class="n">08</span>Augmented reality · Soft tissue</div>
+   <h2 style="margin-bottom:18px">How do you follow a plan where a guide can't hold?</h2>
+   <p>We haven't found a way yet. A printed guide needs bone to sit on. We tested every major AR headset in our own operating room, and none could register the plan to a moving body without an extra CT scan.</p>
+   <p>I still see this as one of the most promising directions, whether through a headset or by projecting the plan straight onto the patient (projection mapping). I want to develop that capability and bring it into the operating room.</p>
+  </div>
+  <figure class="photo"><img src="media/xr-workshop.jpg" alt="Eran wearing a mixed-reality headset, marking a printed spine model on a table with tracked surgical tools" loading="lazy"><figcaption>Demonstrating mixed-reality-guided screw placement on printed models, 2nd International Workshop on Mixed Reality in Orthopaedic Oncology, Hong Kong, 2025, where Dr. Dadia and I taught as invited faculty.</figcaption></figure>
  </div>
 </div></section>
 
@@ -284,25 +336,25 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band chap" id="making"><div class="wrap">
  <div class="grid2" style="margin-bottom:8px">
   <div><div class="when">Outside the hospital</div><h2>Can I make the perfect espresso cup myself?</h2></div>
-  <div><p>I'm working on it. Clay on the wheel, wood in a joinery course, food, and music. The ruler beside every pot is a habit from work.</p><p class="small">More pottery: <a href="https://eranpottery.pages.dev/">eranpottery.pages.dev</a></p></div>
+  <div><p>Yes. A good cup is personal, and you feel it the moment you hold one: a thin wall, a comfortable size, an interesting glaze, light for how it looks, and a careful finish. These are mine.</p><p>The same standards of design and finish go into my woodwork.</p><p class="small">More pottery: <a href="https://eranpottery.pages.dev/">eranpottery.pages.dev</a></p></div>
  </div>
  <div class="car" data-label="Making">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
-   <figure class="car-item tall"><div class="car-media"><video src="media/making-wheel.mp4" poster="media/making-wheel.jpg" controls muted playsinline loop preload="none"></video></div><figcaption>Throwing a cylinder.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/making-mug.jpg" alt="A glazed stoneware mug beside a steel ruler" loading="lazy"></div><figcaption>Mug, stoneware.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/making-cup.jpg" alt="A glazed cup beside a ruler" loading="lazy"></div><figcaption>Cup.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/making-vase.jpg" alt="A tall vase with line decoration" loading="lazy"></div><figcaption>Vase.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/making-bowl.jpg" alt="A shallow bowl with layered glaze" loading="lazy"></div><figcaption>Bowl.</figcaption></figure>
-   <figure class="car-item"><div class="car-media fit"><img src="media/making-signature.jpg" alt="The signed base of a bowl" loading="lazy"></div><figcaption>The foot, signed.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media"><img src="media/making-table.jpg" alt="A slim hallway table in solid wood" loading="lazy"></div><figcaption>Hallway table, solid wood.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media"><img src="media/making-table-detail.jpg" alt="Close-up of the table top and leg joint" loading="lazy"></div><figcaption>The top and a leg joint.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/making-wheel.mp4" poster="media/making-wheel.jpg" controls muted playsinline loop preload="none"></video></div><figcaption>Throwing a cylinder.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-mug.jpg" alt="A glazed stoneware mug beside a steel ruler" loading="lazy"></div><figcaption>Mug, stoneware.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-cup.jpg" alt="A glazed cup beside a ruler" loading="lazy"></div><figcaption>Cup.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-vase.jpg" alt="A tall vase with line decoration" loading="lazy"></div><figcaption>Vase.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-bowl.jpg" alt="A shallow bowl with layered glaze" loading="lazy"></div><figcaption>Bowl.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-signature.jpg" alt="The signed base of a bowl" loading="lazy"></div><figcaption>The foot, signed.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:953/1600"><img src="media/making-table.jpg" alt="A slim hallway table in solid wood" loading="lazy"></div><figcaption>Hallway table, solid wood.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/making-table-detail.jpg" alt="Close-up of the table top and leg joint" loading="lazy"></div><figcaption>The top and a leg joint.</figcaption></figure>
   </div>
  </div>
 </div></section>
 
 <style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px}
+.about .wrap{display:block}
 .about img{width:100%;border-radius:14px;display:block;margin-bottom:22px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
@@ -311,9 +363,10 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 .pubs li span{display:block;color:var(--mute);font-size:14px}
 @media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
 </style>
-<section class="band about" id="about"><div class="wrap">
- <div>
-  <img src="media/eran.jpg" alt="Eran Golden holding a titanium implant on a bone model in front of shelves of printed anatomical models">
+<section class="about-hero" id="about">
+ <img src="media/eran.jpg" alt="Eran Golden holding a titanium implant on a bone model in front of shelves of printed anatomical models">
+ <div class="about-card">
+  
   <h2 style="margin-bottom:16px">About</h2>
   <p>B.Sc. in Materials Engineering, Ben-Gurion University. CTO and lead engineer of the Levin Center for Surgical Innovation at Tel Aviv Sourasky Medical Center, where I started in 2017 running the 3D-printing lab. My hands-on range covers FDM, SLA and DLP, SLS and MJF, and metal powder-bed fusion.</p>
   
@@ -326,26 +379,41 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   </div>
   <p style="margin-top:14px">erangolden@gmail.com</p>
  </div>
- <div>
+</section>
+<section class="band pubs-band" id="publications"><div class="wrap">
   <h3 style="margin-bottom:12px">Selected publications</h3>
   <ul class="pubs">
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:ufrVoPGSRksC">Patient-specific Ti-6Al-4V lattice implants for critical-sized, weightbearing limb reconstruction: average 45-month surgical, oncological, and functional follow-up</a><span>Benady A., Sharabi N., Golden E., et al. Bone &amp; Joint Open, 2026</span></li>
-   <li><a href="https://doi.org/10.1002/adhm.202505131">3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction</a><span>Rattner N., Perlis V., Golden E., et al. Advanced Healthcare Materials, 2026</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:Y0pCki6q_DkC">Knee-sparing resection and reconstruction surgery for bone sarcoma using 3D-surgical approach: average of 5-year follow-up</a><span>Benady A., Yehiel N., et al. Medicina, 2025</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:zYLM7Y9cAGgC">Patient-specific Ti-6Al-4V lattice implants for critical-sized load-bearing bone defects reconstruction</a><span>Benady A., Meyer S.J., Golden E., Dadia S., Levy G.K. Materials &amp; Design, 2023</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:qjMakFHDy7sC">3D-printed cutting guides for lower limb deformity correction in the young population</a><span>Gigi R., Gortzak Y., et al. Journal of Pediatric Orthopaedics, 2022</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:_FxGoFyzp5QC">Three-dimensional virtual modeling for lower limb deformity correction over intramedullary nail</a><span>Goetz M., Gortzak Y., et al. Frontiers in Surgery, 2026</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:u-x6o8ySG0sC">Intercalary and geographic lower limb tumor resections with the use of 3D printed patient specific instruments: when less is more</a><span>Benady A., Meyer J.S., et al. Journal of Orthopaedics, 2022</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:d1gkVwhDpl0C">In-hospital production of 3D-printed casts for non-displaced wrist and hand fractures</a><span>Factor S., et al. SICOT-J, 2022</span></li>
+   <li><a href="https://doi.org/10.1302/2633-1462.74.BJO-2026-0026.R1">Patient-specific Ti-6Al-4V lattice implants for critical-sized, weightbearing limb reconstruction: average 45-month surgical, oncological, and functional follow-up</a><span class="au">Benady A., Sharabi N., <b class="me">Golden E.</b>, Segal O., Merose O., Sternheim A., Dadia S., Gortzak Y.</span><span>Bone &amp; Joint Open, 2026</span></li>
+   <li><a href="https://doi.org/10.1002/adhm.202505131">3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction</a><span class="au">Rattner N., Perlis V., <b class="me">Golden E.</b>, Pokhojaev A., Sarig R., Binderman I., Halperin-Sternfeld M., Dadia S., Adler-Abramovich L.</span><span>Advanced Healthcare Materials, 2026</span></li>
+   <li><a href="https://doi.org/10.3389/fsurg.2026.1814038">Three-dimensional virtual modeling for lower limb deformity correction over intramedullary nail</a><span class="au">Goetz M., Gortzak Y., Shabtai L.Y., Qual R., Graif N., <b class="me">Golden E.</b>, Dadia S., Ovadia D., Gigi R.</span><span>Frontiers in Surgery, 2026</span></li>
+   <li><a href="https://doi.org/10.3390/medicina61030476">Knee-sparing resection and reconstruction surgery for bone sarcoma using 3D-surgical approach: average of 5-year follow-up</a><span class="au">Benady A., Yehiel N., Segal O., Merose O., Sterenheim A., Sher O., Efrima B., <b class="me">Golden E.</b>, Gortzak Y., Dadia S.</span><span>Medicina, 2025</span></li>
+   <li><a href="https://doi.org/10.1016/j.matdes.2023.111605">Patient-specific Ti-6Al-4V lattice implants for critical-sized load-bearing bone defects reconstruction</a><span class="au">Benady A., Meyer S.J., <b class="me">Golden E.</b>, Dadia S., Katarivas Levy G.</span><span>Materials &amp; Design, 2023</span></li>
+   <li><a href="https://doi.org/10.1097/BPO.0000000000002104">3D-printed cutting guides for lower limb deformity correction in the young population</a><span class="au">Gigi R., Gortzak Y., Barriga Moreno J., <b class="me">Golden E.</b>, Gabay R., Rumack N., Yaniv M., Dadia S., Segev E.</span><span>Journal of Pediatric Orthopaedics, 2022</span></li>
+   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:u-x6o8ySG0sC">Intercalary and geographic lower limb tumor resections with the use of 3D printed patient specific instruments: when less is more</a><span class="au">Benady A., Meyer J.S., Ran Y., Mor Y., Gurel R., Rumack N., <b class="me">Golden E.</b>, Gortzak Y., Segal O., Merose O., Sternheim A., Dadia S.</span><span>Journal of Orthopaedics, 2022</span></li>
+   <li><a href="https://doi.org/10.1051/sicotj/2022021">In-hospital production of 3D-printed casts for non-displaced wrist and hand fractures</a><span class="au">Factor S., Atlan F., Pritsch T., Rumack N., <b class="me">Golden E.</b>, Dadia S.</span><span>SICOT-J, 2022</span></li>
    <li>Novel hybrid implant technology<span>PCT patent application, co-inventor and mechanical design lead</span></li>
   </ul>
   <p class="small" style="margin-top:12px">17 publications in all, listed on Google Scholar.</p>
- </div>
+</div></section>
+<section class="band credits" id="credits"><div class="wrap">
+  <h3 style="margin-bottom:12px">Roles and credits</h3>
+  <ul>
+   <li><b>Titanium implants (02 to 05).</b> The clinical decisions are Dr. Solomon Dadia's. They come out of the questions I ask as the person who has to model everything. I design the guides, the implants and the models; Sharon-Tuvia prints and finishes the titanium.</li>
+   <li><b>Deformity correction (01).</b> Pre-bending the plate was Dr. Roy Gigi's idea. I turned it into a repeatable process and set the target as the 3D mechanical axis.</li>
+   <li><b>Research (05).</b> The hydrogel and the study are the work of Dr. Lihi Adler-Abramovich's Laboratory of Bioinspired Materials, Tel Aviv University. First author: Noam Rattner. Co-authors include Dr. Solomon Dadia and me.</li>
+  </ul>
 </div></section>
 
+<div class="phone-note" id="phoneNote" hidden><span>This portfolio is best viewed on a computer, where you can turn the 3D models.</span><button type="button" aria-label="Close">✕</button></div>
 <footer class="band" style="padding-block:26px;border-top:1px solid var(--line)"><div class="wrap small">Eran Golden · Tel Aviv · Models come from real cases with identifying data removed. Surgical images are shown with patient consent.</div></footer>
 
 <script>
+{
+ /* phone notice: small touch screens only, once per visitor */
+ const pn=document.getElementById('phoneNote');let seen=false;try{seen=localStorage.getItem('phoneNote')==='1'}catch(e){}
+ if(!seen&&matchMedia('(max-width:760px) and (pointer:coarse)').matches){pn.hidden=false}
+ pn.querySelector('button').onclick=()=>{pn.hidden=true;try{localStorage.setItem('phoneNote','1')}catch(e){}};
+}
 {
  /* carousels */
  for(const car of document.querySelectorAll('.car')){
@@ -395,7 +463,7 @@ const V={
   {t:'Resection',d:'A block is removed to create the defect.',show:['all','tib','cut'],move:['cut']},
   {t:'Reconstruction',d:'The gyroid implant, screws, and an off-the-shelf plate shown at its approximate position.',show:['all','tib','imp','scr','plate'],fade:['tib']}]},
  '90335':{focus:['fem','dist'],zoom:.95,az:0,el:4,stages:[
-  {t:'The deformity',d:'The lower leg is bent off the mechanical axis (blue).',show:['fem','prox','dist','axis']},
+  {t:'The deformity',d:'The shin bone is bent inward just below the knee (varus), so the leg\'s load line (mechanical axis, blue) passes inside the centre of the knee.',show:['fem','prox','dist','axis']},
   {t:'The plan',d:'One wedge that corrects all three planes, and the guide that sets both cuts.',show:['fem','prox','dist','axis','wedge','jig'],fade:['prox','dist']},
   {t:'The cut',d:'The wedge comes out.',show:['fem','prox','dist','axis','wedge'],move:['wedge'],moveDir:[1,0,0]},
   {t:'The correction',d:'The lower tibia closes the gap and lines up with the axis. The plate, bent by hand on the printed model, is what pulls it here in surgery.',show:['fem','prox','dist','axis','plate'],pose:{dist:1}}]},
