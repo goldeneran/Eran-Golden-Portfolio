@@ -87,7 +87,8 @@ h2 em{font-style:italic}
 <style>
 /* ---- prototype: typed questions ---- */
 #headline{position:relative}
-#headline .flash{position:absolute;left:0;top:0;right:0;font-size:.42em;line-height:1.2;color:var(--mute);font-weight:600;letter-spacing:-.01em;opacity:0;transition:opacity .18s}
+p,li,figcaption{text-wrap:pretty}h1,h2,h3,.bridge p{text-wrap:balance}
+#headline .flash{pointer-events:none;position:absolute;left:0;top:0;right:0;font-size:.42em;line-height:1.2;color:var(--mute);font-weight:600;letter-spacing:-.01em;opacity:0;transition:opacity .18s}
 #headline.playing .final{visibility:hidden}
 #headline.playing .flash{opacity:1}
 #headline .final.typing{visibility:visible}
@@ -125,7 +126,7 @@ h2 em{font-style:italic}
 .knot{display:block;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--blue);background:var(--bg);margin:0 auto 14px;transition:background .3s}
 .knot.on{background:var(--blue)}
 .bridge{position:relative;z-index:1;text-align:center;max-width:640px;margin:0 auto;padding:40px 20px}
-.bridge p{position:relative;z-index:2;background:var(--bg);padding:6px 10px;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:600;letter-spacing:-.01em;margin:0}
+.bridge p{position:relative;z-index:2;background:var(--bg);padding:6px 10px;display:block;font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:600;letter-spacing:-.01em;margin:0}
 .bridge.end{padding-bottom:64px}
 @media (prefers-reduced-motion:reduce){#headline .flash{display:none}}
 @media(max-width:900px){.nodes{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.nodes:before{display:none}.node .nw{opacity:1;transform:none}}
@@ -721,7 +722,7 @@ document.querySelectorAll('.viewer').forEach(v=>io.observe(v));
  const h=document.getElementById('headline'),fin=h.querySelector('.final'),fl=h.querySelector('.flash');
  const Q=[...document.querySelectorAll(".node .nq")].map(e=>e.textContent);
  let seen=false;try{seen=sessionStorage.getItem('typed')==='1'}catch(e){}
- const done=()=>{h.classList.remove('playing');fin.classList.remove('typing');fin.innerHTML='Before I build,<br>I ask.';try{sessionStorage.setItem('typed','1')}catch(e){}};
+ const done=()=>{fl.style.opacity=0;fl.textContent='';h.classList.remove('playing');fin.classList.remove('typing');fin.innerHTML='Before I build,<br>I ask.';try{sessionStorage.setItem('typed','1')}catch(e){}};
  if(!reduce&&!seen){
   h.classList.add('playing');let i=0,stop=false;
   const skip=()=>{stop=true;done()};addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchstart',skip,{once:true,passive:true});addEventListener('keydown',skip,{once:true});
@@ -761,6 +762,16 @@ document.querySelectorAll('.viewer').forEach(v=>io.observe(v));
  addEventListener('resize',()=>requestAnimationFrame(build));
  addEventListener('load',build);setTimeout(build,600);setTimeout(build,2500);
  new ResizeObserver(()=>requestAnimationFrame(build)).observe(story);
+})();
+</script>
+<script>
+/* tidy line breaks in every browser: keep one-letter words with the next word, and the last two words of a paragraph together */
+(()=>{const sel='p,h1 .final,h2,h3,li,figcaption,.nq,.nw';
+ document.querySelectorAll(sel).forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{n.nodeValue=n.nodeValue.replace(/(^|[\s(])(I|a|A) (?=\S)/g,'$1$2\u00A0')});
+  for(let i=nodes.length-1;i>=0;i--){const t=nodes[i].nodeValue;const m=t.match(/^([\s\S]*\S) (\S+\s*)$/);if(m){nodes[i].nodeValue=m[1]+'\u00A0'+m[2];break}if(/\S/.test(t))break}
+ });
 })();
 </script>
 </body>
