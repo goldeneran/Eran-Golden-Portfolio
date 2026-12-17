@@ -774,5 +774,13 @@ document.querySelectorAll('.viewer').forEach(v=>io.observe(v));
  });
 })();
 </script>
+<script>
+/* visit counter (GoatCounter): counts only on the live site, sends no cookies */
+(()=>{if(location.hostname!=='goldeneran.github.io'||navigator.webdriver)return;
+ try{const u=new URL('https://erangolden.goatcounter.com/count');const q=u.searchParams;
+  q.set('p',location.pathname);q.set('t',document.title);q.set('r',document.referrer);q.set('q',location.search);
+  q.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));q.set('rnd',Math.random().toString(36).slice(2));
+  new Image().src=u.toString()}catch(e){}})();
+</script>
 </body>
 </html>
