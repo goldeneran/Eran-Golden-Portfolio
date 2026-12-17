@@ -96,7 +96,7 @@ p,li,figcaption{text-wrap:pretty}h1,h2,h3,.bridge p{text-wrap:balance}
 @keyframes blink{50%{opacity:0}}
 /* ---- story map ---- */
 .storymap{padding-top:8px}
-.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.map-head{display:flex;justify-content:flex-start;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
 .eyebrow{font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .hint{font:13px 'Geist Mono',monospace;color:var(--mute)}
 .nodes{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
@@ -132,6 +132,20 @@ p,li,figcaption{text-wrap:pretty}h1,h2,h3,.bridge p{text-wrap:balance}
 @media(max-width:900px){.nodes{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.nodes:before{display:none}.node .nw{opacity:1;transform:none}}
 @media(max-width:520px){.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+/* v10 */
+.pubs li[id]{position:relative;scroll-margin-top:90px;transition:background .6s}
+ul.pubs li[id],ul.pubs li.pat{padding-left:2.6em}
+@media (max-width:760px),(hover:none){.tool span em{display:none}}
+.pubs .num{position:absolute;left:0;top:12px;font:500 13px 'Geist Mono',monospace;color:var(--blue)}
+.pubs li:target,.pubs li.flash{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+a.ref{font:500 .88em 'Geist Mono',monospace;color:var(--blue);text-decoration:none;white-space:nowrap}
+a.ref:hover{text-decoration:underline}
+.credit-text{font-size:15px;color:var(--mute);max-width:90ch;margin:0}
+.bridge .knot{visibility:hidden}
+.thread .stop{fill:var(--bg);stroke:var(--blue);stroke-width:2.5;transition:fill .3s}
+.thread .stop.on{fill:var(--blue)}
+</style>
 </head>
 <body>
 
@@ -149,27 +163,27 @@ nav .tools{display:flex;gap:2px;align-items:center}
 nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
 @media (max-width:760px),(hover:none){nav .wrap{flex-wrap:wrap}nav .tools{order:3;width:100%;gap:4px;overflow-x:auto;scrollbar-width:none}.tool{height:auto;padding:6px 6px 4px;min-width:56px}.tool span{position:static;transform:none;opacity:1;background:none;color:inherit;font-size:11px;padding:2px 0 0}}
 </style>
-<nav><div class="wrap"><b>Eran Golden</b><div class="tools"><a class="tool" href="#guides" data-sec="guides" aria-label="Why do you care about the angle?"><svg viewBox="0 0 24 24" aria-hidden="true">
+<nav><div class="wrap"><b>Eran Golden</b><div class="tools"><a class="tool" href="#guides" data-sec="guides" aria-label="Does the angle really matter?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="12" cy="12" r="10" />
   <line x1="22" x2="18" y1="12" y2="12" />
   <line x1="6" x2="2" y1="12" y2="12" />
   <line x1="12" x2="12" y1="6" y2="2" />
   <line x1="12" x2="12" y1="22" y2="18" />
-</svg><span>01 · Why do you care about the angle?</span></a><a class="tool" href="#first" data-sec="first" aria-label="Why print an implant at all?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>01</b><em> · Does the angle really matter?</em></span></a><a class="tool" href="#first" data-sec="first" aria-label="Why print it?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
-</svg><span>02 · Why print an implant at all?</span></a><a class="tool" href="#weight" data-sec="weight" aria-label="Why does it need a lattice?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>02</b><em> · Why print it?</em></span></a><a class="tool" href="#weight" data-sec="weight" aria-label="Why a lattice?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M2 14c.6.5 1.2 1 2.5 1 .633 0 1.106-.128 1.5-.32" />
   <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
   <path d="M2 7.383C4.583 5.313 6.397 3 10 3c1.984 0 3.63 1.083 3.946 2.504.06.27-.17.496-.446.496a1 1 0 1 0 0 9c3 0 3-2 6-2 1.3 0 1.9.5 2.5 1" />
-</svg><span>03 · Why does it need a lattice?</span></a><a class="tool" href="#gyroid" data-sec="gyroid" aria-label="When does it not need a lattice?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>03</b><em> · Why a lattice?</em></span></a><a class="tool" href="#gyroid" data-sec="gyroid" aria-label="Why no lattice?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
   <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
   <path d="M2 9h20" />
-</svg><span>04 · When does it not need a lattice?</span></a><a class="tool" href="#carrier" data-sec="carrier" aria-label="Can we help bone grow in faster?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>04</b><em> · Why no lattice?</em></span></a><a class="tool" href="#carrier" data-sec="carrier" aria-label="How do we make sure the implant integrates?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
   <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
   <path d="M5 21h14" />
-</svg><span>05 · Can we help bone grow in faster?</span></a><a class="tool" href="#peek" data-sec="peek" aria-label="Why print skull implants in the hospital?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>05</b><em> · How do we make sure the implant integrates?</em></span></a><a class="tool" href="#peek" data-sec="peek" aria-label="Why print in-house?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
   <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
   <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
@@ -179,16 +193,16 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
   <path d="M8.65 22c.21-.66.45-1.32.57-2" />
   <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
-</svg><span>06 · Why print skull implants in the hospital?</span></a><a class="tool" href="#splint" data-sec="splint" aria-label="Can we finally get rid of plaster?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>06</b><em> · Why print in-house?</em></span></a><a class="tool" href="#splint" data-sec="splint" aria-label="How come we still use plaster?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />
   <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
-</svg><span>07 · Can we finally get rid of plaster?</span></a><a class="tool" href="#xr" data-sec="xr" aria-label="How do you follow a plan where a guide can't hold?"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>07</b><em> · How come we still use plaster?</em></span></a><a class="tool" href="#xr" data-sec="xr" aria-label="How do you execute a plan on soft tissue?"><svg viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="6" cy="15" r="4" />
   <circle cx="18" cy="15" r="4" />
   <path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
   <path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2" />
   <path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2" />
-</svg><span>08 · How do you follow a plan where a guide can't hold?</span></a><a class="tool" href="#making" data-sec="making" aria-label="Making"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg><span><b>08</b><em> · How do you execute a plan on soft tissue?</em></span></a><a class="tool" href="#making" data-sec="making" aria-label="Making"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M10 2v2" />
   <path d="M14 2v2" />
   <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
@@ -207,11 +221,10 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 </style>
 <header class="band hero"><div class="wrap">
  <div class="top">
-  <h1 id="headline" aria-label="Before I build, I ask."><span class="final">Before I build,<br>I ask.</span><span class="flash" aria-hidden="true"></span></h1>
+  <h1 id="headline" aria-label="Before I build, I ask."><span class="final">Before I build,<br>I ask.</span></h1>
   <div class="lede">
-   <p>This isn't a list of projects. It's eight questions I asked in a hospital, and what I built to answer them, from the first implant I ever designed to ideas I haven't solved yet. Turn the models, open the stories, and see who each one was built for.</p>
-   <p>I'm a materials engineer. Since 2017 I've worked inside a public hospital in Tel Aviv, turning CT scans into things a surgeon can hold.</p>
-   <p style="margin:0">At heart, I'm a maker: building in MedTech by day, and with clay, music, food, and wood by night.</p>
+   <p>I specialise in 3D technologies and how they're used in surgery. What I do best is ask the questions that lead to a better understanding of the problem. I love making things that are both beautiful and useful; both matter to me equally, because each one serves the other.</p>
+   <p style="margin:0">This site is meant to show how I think: how I get users talking, how I take problems apart, and how I build solutions.</p>
   </div>
  </div>
  <img src="media/90550-close-up.jpg" alt="Close-up of a 3D-printed titanium lattice implant with a polished flange">
@@ -223,28 +236,28 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  </div>
 </div></header>
 <section class="band storymap" id="map"><div class="wrap">
-  <div class="map-head"><span class="eyebrow">The path</span><span class="hint">Eight questions, one thread. Hover to see who each was for.</span></div>
+  <div class="map-head"><span class="hint">Eight questions, one thread.</span></div>
   <div class="nodes"><a class="node" href="#guides" data-k="guides"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="12" cy="12" r="10" />
   <line x1="22" x2="18" y1="12" y2="12" />
   <line x1="6" x2="2" y1="12" y2="12" />
   <line x1="12" x2="12" y1="6" y2="2" />
   <line x1="12" x2="12" y1="22" y2="18" />
-</svg></span><b>01</b><span class="nq">Why do you care about the angle?</span><span class="nw">For the surgeon, and his young patients</span></a><a class="node" href="#first" data-k="first"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>01</b><span class="nq">Does the angle really matter?</span></a><a class="node" href="#first" data-k="first"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
-</svg></span><b>02</b><span class="nq">Why print an implant at all?</span><span class="nw">For a patient no catalogue fitted</span></a><a class="node" href="#weight" data-k="weight"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>02</b><span class="nq">Why print it?</span></a><a class="node" href="#weight" data-k="weight"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M2 14c.6.5 1.2 1 2.5 1 .633 0 1.106-.128 1.5-.32" />
   <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
   <path d="M2 7.383C4.583 5.313 6.397 3 10 3c1.984 0 3.63 1.083 3.946 2.504.06.27-.17.496-.446.496a1 1 0 1 0 0 9c3 0 3-2 6-2 1.3 0 1.9.5 2.5 1" />
-</svg></span><b>03</b><span class="nq">Why does it need a lattice?</span><span class="nw">For a 20-year-old who wanted his knee back</span></a><a class="node" href="#gyroid" data-k="gyroid"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>03</b><span class="nq">Why a lattice?</span></a><a class="node" href="#gyroid" data-k="gyroid"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
   <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
   <path d="M2 9h20" />
-</svg></span><b>04</b><span class="nq">When does it not need a lattice?</span><span class="nw">For the tendons that glide over it</span></a><a class="node" href="#carrier" data-k="carrier"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>04</b><span class="nq">Why <em>no</em> lattice?</span></a><a class="node" href="#carrier" data-k="carrier"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
   <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
   <path d="M5 21h14" />
-</svg></span><b>05</b><span class="nq">Can we help bone grow in faster?</span><span class="nw">For a faster recovery</span></a><a class="node" href="#peek" data-k="peek"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>05</b><span class="nq">How do we make sure the implant integrates?</span></a><a class="node" href="#peek" data-k="peek"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
   <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
   <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
@@ -254,16 +267,16 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
   <path d="M8.65 22c.21-.66.45-1.32.57-2" />
   <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
-</svg></span><b>06</b><span class="nq">Why print skull implants in the hospital?</span><span class="nw">For the surgeon who designs it with us</span></a><a class="node" href="#splint" data-k="splint"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>06</b><span class="nq">Why print in-house?</span></a><a class="node" href="#splint" data-k="splint"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />
   <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" />
-</svg></span><b>07</b><span class="nq">Can we finally get rid of plaster?</span><span class="nw">For a patient who wants to shower</span></a><a class="node" href="#xr" data-k="xr"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
+</svg></span><b>07</b><span class="nq">How come we still use plaster?</span></a><a class="node" href="#xr" data-k="xr"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">
   <circle cx="6" cy="15" r="4" />
   <circle cx="18" cy="15" r="4" />
   <path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
   <path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2" />
   <path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2" />
-</svg></span><b>08</b><span class="nq">How do you follow a plan where a guide can't hold?</span><span class="nw">For the surgeon, in soft tissue</span></a></div>
+</svg></span><b>08</b><span class="nq">How do you execute a plan on soft tissue?</span></a></div>
   <div class="start"><a class="go" href="#guides">Start with question 01 <span aria-hidden="true">→</span></a></div>
 </div></section>
 
@@ -330,8 +343,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="grid2">
   <div>
    <div class="when"><span class="n">01</span>Deformity correction · Tibia</div>
-   <h2 style="margin-bottom:18px">Why do you care about the angle?</h2>
-   <p>Because the goal is a straight mechanical axis, not an angle. Dr. Roy Gigi had an idea: pre-bend the fixation plate on a printed model of the corrected bone. I turned it into a repeatable process. One wedge corrects all three planes at once. The printed bone and its bent plate are scanned, and the correction is run backwards in CAD, so the guide carries both the saw slots and the screw holes. In surgery, the plate itself pulls the bone into place.</p><p>Operating time fell from about 126 to 101 minutes, and the method became the hospital's standard.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>Deformity correction in children used to be planned on 2D X-rays and cut freehand. I asked Dr. Gigi that question while he kept checking our 3D plan against the angles his 2D software gave him. 2D angles were never going to match a 3D correction. Changing what counts as correct was the hardest part.</p></details>
+   <h2 style="margin-bottom:18px">Does the angle really matter?</h2>
+   <p>Not on its own. What matters is a straight mechanical axis, and that can only be planned in 3D. We plan the correction on a 3D model of the child's bone, so a single wedge corrects all three planes at once. A printed guide carries the plan into surgery: its saw slots put the cut exactly where we planned it.</p><p>Operating time fell from about 126 to 101 minutes, and the method became the hospital's standard.</p><p>We published the full method in paper <a class="ref" href="#pub-6">[6]</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>Deformity correction in children has long been planned on 2D X-rays, and surgeons are trained to measure it in angles. When we began planning in 3D, the surgeon naturally checked our plan against the angles from his 2D software, and the numbers didn't match. I asked him why the angle mattered to him. That conversation brought us both back to the goal: a straight mechanical axis, which a 3D correction can reach without matching the 2D angles.</p><p>The guide also carries the screw holes for a plate pre-bent on a printed model of the corrected bone, so in surgery the plate itself pulls the bone into place.</p></details>
   </div>
   <div class="viewer" data-case="90335" data-cap="Deformity correction of the tibia" style="height:640px"><img class="poster" src="posters/90335.webp" alt=""></div>
  </div>
@@ -343,8 +356,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="grid2">
   <div>
    <div class="when"><span class="n">02</span>Titanium · The first implant</div>
-   <h2 style="margin-bottom:18px">Why print an implant at all?</h2>
-   <p>Because no catalogue had this one. Twenty years after a benign tumour was removed from the fibula, the bone had shortened and the ankle had drifted out of line. We removed the block that still held the old cement and replaced it with an implant slightly longer than what came out, pushing the foot back into place.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>It was the first implant our lab designed and the first one I modelled. The fibula carries little weight, so it was the right case to learn on: screw-hole tolerances and the logistics of printing titanium. I came from SolidWorks; here everything had to be built in 3-matic, where it isn't obvious that every feature a surgeon asks for can be modelled. And the surgeons learned they could design an implant in-house instead of choosing from a catalogue.</p></details>
+   <h2 style="margin-bottom:18px">Why print it?</h2>
+   <p>Because it had to fit one patient and correct one deformity. Twenty years after a benign tumour was removed from the fibula, the bone had shortened and the ankle had tilted out of line. We removed the segment that still held the old cement and replaced it with an implant slightly longer than what came out, so it pushed the ankle back into place. No catalogue implant is made to do that.</p><p>It was our lab's first implant, and the first I modelled.</p>
   </div>
   <div class="viewer" data-case="00270" data-cap="Lateral malleolus" style="height:600px"><img class="poster" src="posters/00270.webp" alt=""></div>
  </div>
@@ -355,8 +368,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="grid2">
   <div>
    <div class="when"><span class="n">03</span>Titanium · First in weight-bearing bone</div>
-   <h2 style="margin-bottom:18px">Why does it need a lattice?</h2>
-   <p>Not to carry the weight. The stochastic lattice is there for bone to grow into. A Y-shaped stem carries each step into the canal of the tibia, and flanges wrap its top surface. Both were checked with finite-element analysis.</p><p>It was our first implant in bone that carries the body's full weight, and a Design Award finalist at the <a href="https://formnext.mesago.com/frankfurt/en/expo/program/award.html#design">Formnext Awards 2026</a>.</p><p>A precise cutting guide let us keep his patellar tendon, and with it a working knee. He went back to wakeboarding; the last video in the carousel is him on the water.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>This patient has been followed by the department since he was young. Years earlier his tumour was removed and the gap filled with donor bone, which never fully united. At 20 the donor bone was replaced with titanium, just below the knee, keeping his own joint.</p><p>The flanges are highly polished so they don't irritate the soft tissue over them.</p></details>
+   <h2 style="margin-bottom:18px">Why a lattice?</h2>
+   <p>Not to make it lighter, though that's a welcome side effect, but so bone can grow into it. A Y-shaped stem carries each step into the canal of the tibia, and flanges wrap its top surface. Both were checked with finite-element analysis.</p><p>It replaced donor bone that had never fully united, and it was our first implant in bone that carries the body's full weight. It was also a Design Award finalist at the <a href="https://formnext.mesago.com/frankfurt/en/expo/program/award.html#design">Formnext Awards 2026</a>.</p><p>A precise cutting guide let us keep the patient's patellar tendon, and with it a working knee. He went back to wakeboarding; the last video in the carousel is him on the water.</p><p>We wrote about our implants in papers <a class="ref" href="#pub-1">[1]</a>, <a class="ref" href="#pub-4">[4]</a> and <a class="ref" href="#pub-5">[5]</a>.</p>
   </div>
   <div class="viewer" data-case="90550" data-cap="Proximal tibia" style="height:600px"><img class="poster" src="posters/90550.webp" alt=""></div>
  </div>
@@ -388,8 +401,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="grid2">
   <div>
    <div class="when"><span class="n">04</span>Titanium · Gyroid lattice</div>
-   <h2 style="margin-bottom:18px">When does it <em>not</em> need a lattice?</h2>
-   <p>Where tendons have to glide over it. The distal tibia has almost no muscle cover, so the lattice appears only where the implant meets living bone, and a polished shell wraps everything in between. A nail through the core shares the load.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>Here the lattice also changed to a gyroid, and the reason was the factory, not the body: our manufacturer struggled to remove supports from the earlier lattice, and we were holding costs down. The literature showed the gyroid is common for this use and good for strength, powder removal and support removal. We adopted it without running our own comparison. Every lattice we've used has integrated well, so I suspect lattice type matters less than other parameters.</p><p>One lattice for every patient is an assumption, not a finding.</p></details>
+   <h2 style="margin-bottom:18px">Why <em>no</em> lattice?</h2>
+   <p>Because tendons have to glide over it. The distal tibia has almost no muscle cover, so the lattice appears only where the implant meets living bone, and a polished shell wraps everything in between. A nail through the core shares the load.</p><p>We wrote about this implant in paper <a class="ref" href="#pub-1">[1]</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>Here the lattice also changed to a gyroid. The literature showed it is widely used for this purpose and performs well in strength, and it is simpler to manufacture: powder and supports come out more easily, which also keeps costs down.</p></details>
   </div>
   <div class="viewer" data-case="90949" data-cap="Distal tibia" style="height:600px"><img class="poster" src="posters/90949.webp" alt=""></div>
  </div>
@@ -401,19 +414,19 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 .bar i{display:block;height:22px;border-radius:4px;background:var(--mute)}.bar.hi i{background:var(--blue)}
 .bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
-<div class="bridge"><span class="knot"></span><p>The shell protected the tendons. Where the lattice did meet bone, the question became how fast bone would grow in.</p></div>
+<div class="bridge"><span class="knot"></span><p>The shell protected the tendons. Where the lattice did meet bone, the next question was how to make sure the implant integrates.</p></div>
 <section class="band chap" id="carrier"><div class="wrap">
  <div class="grid2">
   <div>
-   <div class="when"><span class="n">05</span>Research and patent · Sheep trial</div>
-   <h2 style="margin-bottom:18px">Can we help bone grow in faster?</h2>
-   <p>Bone grows into our lattices in the first millimetres where they meet healthy bone. The question was whether we could speed that up and encourage it, so that it reliably happens and the patient recovers sooner. Dr. Lihi Adler-Abramovich's laboratory at Tel Aviv University developed a cell-free scaffold, a peptide and hyaluronic acid hydrogel that bone cells attach to. Filled into the same gyroid lattice and tested in rabbits, it about doubled the bone inside the lattice.</p><h3 style="margin-top:24px">Bone inside the lattice, 8 weeks</h3>
+   <div class="when"><span class="n">05</span>Research and patent · Bioactive filling</div>
+   <h2 style="margin-bottom:18px">How do we make sure the implant integrates?</h2>
+   <p>By getting bone to grow into it and bond with it, as fast as possible, so the patient recovers sooner. Prof. Lihi Adler-Abramovich's laboratory at Tel Aviv University developed a cell-free scaffold, a peptide and hyaluronic acid hydrogel that bone cells attach to. Filled into the same gyroid lattice and tested in rabbits, it about doubled the bone inside the lattice.</p><h3 style="margin-top:24px">Bone inside the lattice, 8 weeks</h3>
    <div class="bars">
     <div class="bar"><span>Titanium alone</span><i style="width:42%"></i><em>21%</em></div>
     <div class="bar"><span>Dried scaffold</span><i style="width:65%"></i><em>32.3%</em></div>
     <div class="bar hi"><span>Hydrogel</span><i style="width:88%"></i><em>43.8%</em></div>
    </div>
-   <p class="small">Rattner N., et al., Advanced Healthcare Materials, 2026.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>The combination of the structural design and the bioactive filling is the subject of a PCT patent application. I'm a co-inventor and led its mechanical design. I designed the titanium implants for the study and for the large-animal trial now under way in sheep, which uses the same gyroid lattice in load-bearing bone. The sheep results are not yet published.</p></details><p class="credit">The hydrogel and the study are the work of Dr. Lihi Adler-Abramovich's laboratory, Tel Aviv University.</p>
+   <p class="small">Rattner N., et al., Advanced Healthcare Materials, 2026.</p><p>The combination of the structural design and the bioactive filling is the subject of a PCT patent application; I'm a co-inventor and led its mechanical design. The full study is in paper <a class="ref" href="#pub-2">[2]</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>I designed the titanium implants for the study and for the large-animal trial now under way in sheep, which uses the same gyroid lattice in load-bearing bone. The sheep results are not yet published.</p></details><p class="credit">The hydrogel and the study are the work of Prof. Lihi Adler-Abramovich's laboratory, Tel Aviv University.</p>
   </div>
   <div class="viewer" data-case="0527" data-cap="Sheep trial implant" style="height:520px"><img class="poster" src="posters/0527.webp" alt=""></div>
  </div>
@@ -435,8 +448,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="grid2">
   <div>
    <div class="when"><span class="n">06</span>PEEK · The newest capability</div>
-   <h2 style="margin-bottom:18px">Why print skull implants in the hospital?</h2>
-   <p>So the surgeon can be part of the design. With the printer in the hospital, the surgeon plans the implant with us and can change it freely, instead of choosing from what a supplier offers. It also removed a wait of weeks that had pushed surgeons toward titanium mesh.</p><p>We became the first hospital in Israel to print PEEK skull implants in-house. About 60 patients have received one.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>I learned the machine, built the infrastructure around it and wrote the quality system that certifies it. The implant restores the shape of the skull exactly where the bone was lost.</p></details>
+   <h2 style="margin-bottom:18px">Why print in-house?</h2>
+   <p>So the surgeon can be part of the design. With the printer in the hospital, the surgeon plans the implant with us and can change it freely, instead of choosing from what a supplier offers. It also removed a wait of weeks that had pushed surgeons toward titanium mesh.</p><p>We became the first hospital in Israel to print PEEK skull implants ourselves. About 60 patients have received one. I learned the machine, built the infrastructure around it and wrote the quality system that certifies it.</p>
   </div>
   <div class="viewer" data-case="91668" data-cap="Cranial implant, PEEK" style="height:520px"><img class="poster" src="posters/91668.webp" alt=""></div>
  </div>
@@ -447,8 +460,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="grid2">
   <div>
    <div class="when"><span class="n">07</span>Printed splint · From a scan of the hand</div>
-   <h2 style="margin-bottom:18px">Can we finally get rid of plaster?</h2>
-   <p>For non-displaced wrist and hand fractures, yes. We scan the hand, model a fitted splint in minutes and print it the same day. The scan in this model is my own hand.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>A plaster cast is heavy, itchy, and you can't shower in it. The pilot ran with a hand surgeon in an IRB-approved study of 20 patients (SICOT-J, 2022). Turning it into a service meant deciding who does what, when a doctor joins, where each part of the service sits, and how patients book a slot, along with the business model.</p></details>
+   <h2 style="margin-bottom:18px">How come we still use plaster?</h2>
+   <p>Well, we don't have to anymore. In 2021 we became the first hospital in Israel to offer a printed splint: we scan the hand, model a fitted splint in minutes and print it the same day. The scan in this model is my own hand.</p><p>We published the pilot in paper <a class="ref" href="#pub-8">[8]</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>A plaster cast is heavy, itchy, and you can't shower in it. The technology came from Spentys, a Belgian start-up. We were among the first hospitals to prove it in patients, with a hand surgeon, in an IRB-approved study of 20 patients (SICOT-J, 2022). Until then, printed splints were mostly a premium service in private clinics. Our part was turning them into a stable service inside a public hospital: deciding who does what, when a doctor joins, where each part of the service sits, how patients book a slot, and the business model.</p></details>
   </div>
   <div class="viewer" data-case="Splint" data-cap="Splint fitted to a scan of my own hand" style="height:480px"><img class="poster" src="posters/Splint.webp" alt=""></div>
  </div>
@@ -460,14 +473,14 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 .grid4 b{display:block;font-size:18px;margin-bottom:6px}.grid4 p{font-size:15px;color:var(--mute);margin:0}
 .q{background:#141517;color:#ececee}.q h2{font-size:clamp(32px,4.8vw,56px);max-width:18ch;margin-bottom:26px}.q p{font-size:19px;color:#c9ccd1}
 </style>
-<div class="bridge"><span class="knot"></span><p>A splint fits because it rests on the hand, and a guide works because it rests on bone. Where nothing rigid holds, we need another way to follow the plan.</p></div>
+<div class="bridge"><span class="knot"></span><p>A splint rests on the hand, and a guide rests on bone. Some plans have to be carried out where neither is possible.</p></div>
 <section class="band chap" id="xr"><div class="wrap">
  <div class="grid2">
   <div>
    <div class="when"><span class="n">08</span>Augmented reality · Soft tissue</div>
-   <h2 style="margin-bottom:18px">How do you follow a plan where a guide can't hold?</h2>
-   <p>We haven't found a way yet. A printed guide needs bone to sit on. We tested every major AR headset in our own operating room, and none could register the plan to a moving body without an extra CT scan.</p>
-   <p>I still see this as one of the most promising directions, whether through a headset or by projecting the plan straight onto the patient (projection mapping). I want to develop that capability and bring it into the operating room.</p>
+   <h2 style="margin-bottom:18px">How do you execute a plan on soft tissue?</h2>
+   <p>We haven't found a way yet, but there's a promising direction. A printed guide needs bone to sit on, and soft tissue moves. So we turned from printing to augmented reality. We tested the leading augmented-reality headsets in our own operating room, and none could register the plan to a moving body without complex technology or infrastructure.</p>
+   <p>I still see augmented reality as the way forward, whether through a headset or by projecting the plan straight onto the patient (projection mapping). I want to develop that capability and bring it into the operating room.</p>
   </div>
   <figure class="photo"><img src="media/xr-workshop.jpg" alt="Eran wearing a mixed-reality headset, marking a printed spine model on a table with tracked surgical tools" loading="lazy"><figcaption>Demonstrating mixed-reality-guided screw placement on printed models, 2nd International Workshop on Mixed Reality in Orthopaedic Oncology, Hong Kong, 2025, where Dr. Dadia and I taught as invited faculty.</figcaption></figure>
  </div>
@@ -530,25 +543,21 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 <section class="band pubs-band" id="publications"><div class="wrap">
   <h3 style="margin-bottom:12px">Selected publications</h3>
   <ul class="pubs">
-   <li><a href="https://doi.org/10.1302/2633-1462.74.BJO-2026-0026.R1">Patient-specific Ti-6Al-4V lattice implants for critical-sized, weightbearing limb reconstruction: average 45-month surgical, oncological, and functional follow-up</a><span class="au">Benady A., Sharabi N., <b class="me">Golden E.</b>, Segal O., Merose O., Sternheim A., Dadia S., Gortzak Y.</span><span>Bone &amp; Joint Open, 2026</span></li>
-   <li><a href="https://doi.org/10.1002/adhm.202505131">3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction</a><span class="au">Rattner N., Perlis V., <b class="me">Golden E.</b>, Pokhojaev A., Sarig R., Binderman I., Halperin-Sternfeld M., Dadia S., Adler-Abramovich L.</span><span>Advanced Healthcare Materials, 2026</span></li>
-   <li><a href="https://doi.org/10.3389/fsurg.2026.1814038">Three-dimensional virtual modeling for lower limb deformity correction over intramedullary nail</a><span class="au">Goetz M., Gortzak Y., Shabtai L.Y., Qual R., Graif N., <b class="me">Golden E.</b>, Dadia S., Ovadia D., Gigi R.</span><span>Frontiers in Surgery, 2026</span></li>
-   <li><a href="https://doi.org/10.3390/medicina61030476">Knee-sparing resection and reconstruction surgery for bone sarcoma using 3D-surgical approach: average of 5-year follow-up</a><span class="au">Benady A., Yehiel N., Segal O., Merose O., Sterenheim A., Sher O., Efrima B., <b class="me">Golden E.</b>, Gortzak Y., Dadia S.</span><span>Medicina, 2025</span></li>
-   <li><a href="https://doi.org/10.1016/j.matdes.2023.111605">Patient-specific Ti-6Al-4V lattice implants for critical-sized load-bearing bone defects reconstruction</a><span class="au">Benady A., Meyer S.J., <b class="me">Golden E.</b>, Dadia S., Katarivas Levy G.</span><span>Materials &amp; Design, 2023</span></li>
-   <li><a href="https://doi.org/10.1097/BPO.0000000000002104">3D-printed cutting guides for lower limb deformity correction in the young population</a><span class="au">Gigi R., Gortzak Y., Barriga Moreno J., <b class="me">Golden E.</b>, Gabay R., Rumack N., Yaniv M., Dadia S., Segev E.</span><span>Journal of Pediatric Orthopaedics, 2022</span></li>
-   <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:u-x6o8ySG0sC">Intercalary and geographic lower limb tumor resections with the use of 3D printed patient specific instruments: when less is more</a><span class="au">Benady A., Meyer J.S., Ran Y., Mor Y., Gurel R., Rumack N., <b class="me">Golden E.</b>, Gortzak Y., Segal O., Merose O., Sternheim A., Dadia S.</span><span>Journal of Orthopaedics, 2022</span></li>
-   <li><a href="https://doi.org/10.1051/sicotj/2022021">In-hospital production of 3D-printed casts for non-displaced wrist and hand fractures</a><span class="au">Factor S., Atlan F., Pritsch T., Rumack N., <b class="me">Golden E.</b>, Dadia S.</span><span>SICOT-J, 2022</span></li>
-   <li>Novel hybrid implant technology<span>PCT patent application, co-inventor and mechanical design lead</span></li>
+   <li id="pub-1"><span class="num">[1]</span><a href="https://doi.org/10.1302/2633-1462.74.BJO-2026-0026.R1">Patient-specific Ti-6Al-4V lattice implants for critical-sized, weightbearing limb reconstruction: average 45-month surgical, oncological, and functional follow-up</a><span class="au">Benady A., Sharabi N., <b class="me">Golden E.</b>, Segal O., Merose O., Sternheim A., Dadia S., Gortzak Y.</span><span>Bone &amp; Joint Open, 2026</span></li>
+   <li id="pub-2"><span class="num">[2]</span><a href="https://doi.org/10.1002/adhm.202505131">3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction</a><span class="au">Rattner N., Perlis V., <b class="me">Golden E.</b>, Pokhojaev A., Sarig R., Binderman I., Halperin-Sternfeld M., Dadia S., Adler-Abramovich L.</span><span>Advanced Healthcare Materials, 2026</span></li>
+   <li id="pub-3"><span class="num">[3]</span><a href="https://doi.org/10.3389/fsurg.2026.1814038">Three-dimensional virtual modeling for lower limb deformity correction over intramedullary nail</a><span class="au">Goetz M., Gortzak Y., Shabtai L.Y., Qual R., Graif N., <b class="me">Golden E.</b>, Dadia S., Ovadia D., Gigi R.</span><span>Frontiers in Surgery, 2026</span></li>
+   <li id="pub-4"><span class="num">[4]</span><a href="https://doi.org/10.3390/medicina61030476">Knee-sparing resection and reconstruction surgery for bone sarcoma using 3D-surgical approach: average of 5-year follow-up</a><span class="au">Benady A., Yehiel N., Segal O., Merose O., Sterenheim A., Sher O., Efrima B., <b class="me">Golden E.</b>, Gortzak Y., Dadia S.</span><span>Medicina, 2025</span></li>
+   <li id="pub-5"><span class="num">[5]</span><a href="https://doi.org/10.1016/j.matdes.2023.111605">Patient-specific Ti-6Al-4V lattice implants for critical-sized load-bearing bone defects reconstruction</a><span class="au">Benady A., Meyer S.J., <b class="me">Golden E.</b>, Dadia S., Katarivas Levy G.</span><span>Materials &amp; Design, 2023</span></li>
+   <li id="pub-6"><span class="num">[6]</span><a href="https://doi.org/10.1097/BPO.0000000000002104">3D-printed cutting guides for lower limb deformity correction in the young population</a><span class="au">Gigi R., Gortzak Y., Barriga Moreno J., <b class="me">Golden E.</b>, Gabay R., Rumack N., Yaniv M., Dadia S., Segev E.</span><span>Journal of Pediatric Orthopaedics, 2022</span></li>
+   <li id="pub-7"><span class="num">[7]</span><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=yv-lbtcAAAAJ&amp;citation_for_view=yv-lbtcAAAAJ:u-x6o8ySG0sC">Intercalary and geographic lower limb tumor resections with the use of 3D printed patient specific instruments: when less is more</a><span class="au">Benady A., Meyer J.S., Ran Y., Mor Y., Gurel R., Rumack N., <b class="me">Golden E.</b>, Gortzak Y., Segal O., Merose O., Sternheim A., Dadia S.</span><span>Journal of Orthopaedics, 2022</span></li>
+   <li id="pub-8"><span class="num">[8]</span><a href="https://doi.org/10.1051/sicotj/2022021">In-hospital production of 3D-printed casts for non-displaced wrist and hand fractures</a><span class="au">Factor S., Atlan F., Pritsch T., Rumack N., <b class="me">Golden E.</b>, Dadia S.</span><span>SICOT-J, 2022</span></li>
+   <li class="pat">Novel hybrid implant technology<span>PCT patent application, co-inventor and mechanical design lead</span></li>
   </ul>
   <p class="small" style="margin-top:12px">17 publications in all, listed on Google Scholar.</p>
 </div></section>
 <section class="band credits" id="credits"><div class="wrap">
   <h3 style="margin-bottom:12px">Roles and credits</h3>
-  <ul>
-   <li><b>Titanium implants (02 to 05).</b> The clinical decisions are Dr. Solomon Dadia's. They come out of the questions I ask as the person who has to model everything. I design the guides, the implants and the models; Sharon-Tuvia prints and finishes the titanium.</li>
-   <li><b>Deformity correction (01).</b> Pre-bending the plate was Dr. Roy Gigi's idea. I turned it into a repeatable process and set the target as the 3D mechanical axis.</li>
-   <li><b>Research (05).</b> The hydrogel and the study are the work of Dr. Lihi Adler-Abramovich's Laboratory of Bioinspired Materials, Tel Aviv University. First author: Noam Rattner. Co-authors include Dr. Solomon Dadia and me.</li>
-  </ul>
+  <p class="credit-text">The titanium cases were led by Dr. Solomon Dadia; Sharon-Tuvia prints and finishes the titanium. The hydrogel in chapter 05 is the work of Prof. Lihi Adler-Abramovich's lab at Tel Aviv University (first author: Noam Rattner).</p>
 </div></section>
 
 <div class="phone-note" id="phoneNote" hidden><span>This portfolio is best viewed on a computer, where you can turn the 3D models.</span><button type="button" aria-label="Close">✕</button></div>
@@ -718,45 +727,44 @@ document.querySelectorAll('.viewer').forEach(v=>io.observe(v));
 <script>
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* typed questions, once per visit */
- const h=document.getElementById('headline'),fin=h.querySelector('.final'),fl=h.querySelector('.flash');
- const Q=[...document.querySelectorAll(".node .nq")].map(e=>e.textContent);
+  /* typed headline, once per visit */
+ const h=document.getElementById('headline'),fin=h.querySelector('.final');
  let seen=false;try{seen=sessionStorage.getItem('typed')==='1'}catch(e){}
- const done=()=>{fl.style.opacity=0;fl.textContent='';h.classList.remove('playing');fin.classList.remove('typing');fin.innerHTML='Before I build,<br>I ask.';try{sessionStorage.setItem('typed','1')}catch(e){}};
  if(!reduce&&!seen){
-  h.classList.add('playing');let i=0,stop=false;
-  const skip=()=>{stop=true;done()};addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchstart',skip,{once:true,passive:true});addEventListener('keydown',skip,{once:true});
-  const next=()=>{if(stop)return;if(i<Q.length){fl.style.opacity=0;setTimeout(()=>{if(stop)return;fl.textContent=Q[i++];fl.style.opacity=1;setTimeout(next,520)},120);return}
-   fl.style.opacity=0;setTimeout(()=>{if(stop)return;h.classList.remove('playing');fin.classList.add('typing');const T='Before I build,|I ask.';let k=0;fin.innerHTML='<span class=caret></span>';
-    const ty=()=>{if(stop)return;k++;const t=T.slice(0,k).replace('|','<br>');fin.innerHTML=t+'<span class=caret></span>';if(k<T.length)setTimeout(ty,55);else setTimeout(()=>{if(!stop)done()},900)};ty()},200)};
-  setTimeout(next,350);
+  let stop=false;const T='Before I build,|I ask.';let k=0;
+  const done=()=>{stop=true;fin.innerHTML='Before I build,<br>I ask.';try{sessionStorage.setItem('typed','1')}catch(e){}};
+  addEventListener('wheel',done,{once:true,passive:true});addEventListener('touchstart',done,{once:true,passive:true});addEventListener('keydown',done,{once:true});
+  fin.innerHTML='<span class=caret></span>';
+  const ty=()=>{if(stop)return;k++;fin.innerHTML=T.slice(0,k).replace('|','<br>')+'<span class=caret></span>';if(k<T.length)setTimeout(ty,70);else setTimeout(()=>{if(!stop)done()},900)};
+  setTimeout(ty,400);
  }
  /* the thread */
  const story=document.getElementById('story'),svg=story.querySelector('.thread'),track=svg.querySelector('.track'),ink=svg.querySelector('.ink');
  let L=0,top0=0,H=0,knots=[];
  function build(){
   const sr=story.getBoundingClientRect(),W=sr.width;H=story.scrollHeight;svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  const narrow=W<760;
-  const pts=[];
   const off=el=>{let x=0,y=0,e=el;while(e&&e!==story){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x+el.offsetWidth/2,y+el.offsetHeight/2]};
-  {const g=document.querySelector('.go').getBoundingClientRect();pts.push([g.left-sr.left+g.width/2,g.bottom-sr.top]);pts.push([g.left-sr.left+g.width/2,g.bottom-sr.top+30]);}
-  const wr=story.querySelector('.chap .wrap');const mx=Math.max(14,off(wr)[0]-wr.offsetWidth/2-34);
+  const wr=story.querySelector('.chap .wrap'),cs=getComputedStyle(wr);const left=off(wr)[0]-wr.offsetWidth/2+parseFloat(cs.paddingLeft);
+  const mx=Math.max(10,left-30);
+  const g=document.querySelector('.go').getBoundingClientRect();const gx=g.left-sr.left+g.width/2,gy=g.bottom-sr.top;
+  const stops=[];
   [...story.children].forEach(el=>{
-   if(el.classList.contains('chap')){const [nx,ny]=off(el.querySelector('.when .n'));const bot=el.offsetTop+el.offsetHeight;
-    pts.push([mx,ny-70]);pts.push([nx,ny]);pts.push([mx,ny+70]);pts.push([mx,bot-40]);}
-   else if(el.classList.contains('bridge')){const k=off(el.querySelector('.knot'));pts.push(k);pts.push([k[0],el.offsetTop+el.offsetHeight-8]);}
+   if(el.classList.contains('chap'))stops.push(off(el.querySelector('.when .n'))[1]);
+   else if(el.classList.contains('bridge'))stops.push(off(el.querySelector('p'))[1]);
   });
-  let d='M'+pts[0][0]+' '+pts[0][1];
-  for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];const dy=(y1-y0)*.5;d+=' C'+x0+' '+(y0+dy)+' '+x1+' '+(y1-dy)+' '+x1+' '+y1}
-  track.setAttribute('d',d);ink.setAttribute('d',d);L=ink.getTotalLength();ink.style.strokeDasharray=L;
-  top0=sr.top+scrollY;knots=[...story.querySelectorAll('.knot')];draw();
+  const end=stops[stops.length-1];const y0=Math.max(gy+40,8);
+  const d='M'+gx+' '+gy+' C'+gx+' '+(y0+40)+' '+mx+' '+(y0-10)+' '+mx+' '+(y0+60)+' L'+mx+' '+end;
+  track.setAttribute('d',d);ink.setAttribute('d',d);
+  svg.querySelectorAll('.stop').forEach(c=>c.remove());
+  stops.forEach(y=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','stop');c.setAttribute('cx',mx);c.setAttribute('cy',y);c.setAttribute('r',6);c.dataset.y=y;svg.appendChild(c)});L=ink.getTotalLength();ink.style.strokeDasharray=L;
+  top0=sr.top+scrollY;knots=[...svg.querySelectorAll('.stop')];draw();
  }
  function draw(){
   const y=scrollY+innerHeight*.62-top0;const p=Math.max(0,Math.min(1,y/H));
   // map y to length by sampling
   let lo=0,hi=L;for(let k=0;k<18;k++){const m=(lo+hi)/2;if(ink.getPointAtLength(m).y<y)lo=m;else hi=m}
   ink.style.strokeDashoffset=L-(p>=1?L:lo);
-  knots.forEach(k=>{const r=k.getBoundingClientRect();k.classList.toggle('on',r.top<innerHeight*.62)});
+  knots.forEach(k=>k.classList.toggle('on',+k.dataset.y<y));
  }
  addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});
  addEventListener('resize',()=>requestAnimationFrame(build));
@@ -773,6 +781,10 @@ document.querySelectorAll('.viewer').forEach(v=>io.observe(v));
   for(let i=nodes.length-1;i>=0;i--){const t=nodes[i].nodeValue;const m=t.match(/^([\s\S]*\S) (\S+\s*)$/);if(m){nodes[i].nodeValue=m[1]+'\u00A0'+m[2];break}if(/\S/.test(t))break}
  });
 })();
+</script>
+<script>
+/* paper references: briefly highlight the entry */
+document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)return;const li=document.querySelector(a.getAttribute('href'));if(!li)return;li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),2200)});
 </script>
 <script>
 /* visit counter (GoatCounter): counts only on the live site, sends no cookies */
