@@ -164,6 +164,150 @@ a.ref:hover{text-decoration:underline}
 .bridge .cur{display:inline-block;width:.06em;height:.9em;background:currentColor;vertical-align:-.1em;margin-left:.03em;animation:blink 1s steps(1) infinite}
 .thread{z-index:2}
 </style>
+<style>
+/* prototype: map + overlay */
+.hero2{position:relative;min-height:min(92vh,860px);display:flex;align-items:center;padding:96px 0 48px;background:url(media/eran.jpg) 22% 0/cover no-repeat}
+.hero2 .wrap{width:100%}
+.hcards{margin-left:auto;width:min(560px,100%);display:grid;gap:14px}
+.hcard{background:color-mix(in srgb,var(--bg) 52%,transparent);backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:18px;padding:22px 26px}
+.hcard h1{margin:0;font-size:clamp(40px,5vw,64px);line-height:1.02}
+.hcard p{font:400 14.5px/1.65 'Geist Mono',ui-monospace,monospace;margin:0 0 12px}
+.hcard p{color:var(--ink)}
+@media(max-width:760px){.hero2{min-height:0;display:block;padding:64px 0 24px;background:none}
+ .hero2:before{content:"";display:block;height:64vw;margin:-64px 0 -48px;background:url(media/eran.jpg) 18% 0/cover no-repeat}
+ .hcards{position:relative}}
+nav .tools .tool,.hero .stats,.storymap,.bridge,#story .thread,.go{display:none!important}
+.qmap{padding:20px 0 64px}.qmap .wrap{padding-inline:max(20px,4vw)}
+.qmap h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+.qmap .sub{font:500 13px 'Geist Mono',monospace;color:var(--mute);margin:0 0 22px}
+.qlist{list-style:none;margin:0;padding:0;position:relative}
+.qlist:before{content:"";position:absolute;left:35px;top:22px;bottom:22px;width:2px;background:var(--blue);opacity:.85}
+.qlist li.first-open:before{content:"Open questions";display:block;margin:18px 0 6px 72px;font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.qrow{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px 1fr 180px;gap:16px;align-items:center;width:100%;padding:12px 16px 12px 16px;border-radius:14px;transition:background .2s}
+.qrow:hover,.qrow:focus-visible{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.qrow .dot{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);display:grid;place-items:center}
+.qrow .dot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.open-q .qrow .dot{border-style:dashed}
+.qrow .n{font:500 13px 'Geist Mono',monospace;color:var(--blue)}
+.qrow .qq{font-weight:700;font-size:clamp(17px,1.6vw,20px);line-height:1.25;margin:2px 0 3px}
+.qrow .a{color:var(--mute);font-size:15px;line-height:1.45}
+.qrow .th{width:180px;height:120px;border-radius:10px;object-fit:cover;background:var(--panel)}
+.qlist li.first-out:before{content:"At home";display:block;margin:18px 0 6px 72px;font:500 12px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:640px){.qrow{grid-template-columns:40px 1fr 96px;gap:12px}.qrow .th{width:96px;height:72px}}
+.qmap .sub{max-width:none;text-wrap:balance}
+.qlist li.branch{position:relative;padding-left:72px}
+.qlist li.branch:before{content:"";position:absolute;left:36px;top:-14px;width:52px;height:50px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);border-bottom-left-radius:26px;opacity:.55}
+.qlist li.branch .qrow{grid-template-columns:32px 1fr 140px;padding-block:8px}
+.qlist li.branch .dot{width:32px;height:32px;border-color:var(--mute);color:var(--mute)}
+.qlist li.branch .dot svg{width:16px;height:16px}
+.qlist li.branch .n{color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.qlist li.branch .qq{font-size:clamp(15px,1.3vw,17px)}
+.qlist li.branch .a{font-size:14px}
+.qlist li.branch .th{width:140px;height:94px}
+@media(max-width:640px){.qlist li.branch{padding-left:40px}.qlist li.branch:before{width:22px}.qlist li.branch .qrow{grid-template-columns:32px 1fr 72px}.qlist li.branch .th{width:72px;height:56px}}
+.qlist li.end{position:relative;padding:34px 16px 0 72px}
+.qlist li.end:before{content:"";position:absolute;left:30px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.qlist li.end .s1{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:0 0 6px;max-width:none}
+.qlist li.end .s2{font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.05;margin:0;max-width:none}
+#edge{display:none!important}
+.qmap .wrap{max-width:1240px}
+.split{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:28px;padding-top:64px}
+.split>svg.tree{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.split .qlist:before{display:none}
+.split .qlist.pro .qrow{grid-template-columns:180px 1fr 40px}
+.split .qlist.pro .qrow .th{order:0}.split .qlist.pro .qrow>span:not(.dot){order:1}.split .qlist.pro .qrow .dot{order:2}
+.split .qlist.pro li.first-open:before{margin-left:212px}
+.split .qlist.diy .qrow{grid-template-columns:32px 1fr 112px;gap:14px;padding-block:10px}
+.split .qlist.diy{display:flex;flex-direction:column;gap:clamp(48px,11vh,130px)}
+.split .qlist.diy .dot{width:32px;height:32px;border-color:var(--mute);color:var(--mute)}
+.split .qlist.diy .dot svg{width:17px;height:17px}
+.split .qlist.diy .th{width:112px;height:84px}
+.split .qlist.diy .n{color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.split .qlist.diy .qq{font-size:clamp(15px,1.25vw,17px)}
+.split .qlist.diy .a{font-size:14px}
+.split .head{margin:0 0 14px}.split .head b{display:block;font-weight:700;font-size:clamp(20px,1.9vw,24px);line-height:1.15;color:var(--ink)}.split .head span{display:block;font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--mute);margin-top:3px}
+.hcard{box-shadow:0 18px 40px -18px rgba(60,40,20,.4),0 2px 6px rgba(60,40,20,.1);position:relative}
+.hc1 p{margin:0;font:400 13.5px/1.6 'Geist Mono',ui-monospace,monospace;color:#4a4540}
+.hc1 .nm{font-weight:700;font-size:17px;color:#111;margin-bottom:4px}
+.hc2 p{margin:0;max-width:none!important;font-size:min(15px,1.02vw)}.hc2 span{margin-bottom:.35em}.hc2 span:last-child{margin-bottom:0}br.dk{display:none}@media(min-width:761px){br.dk{display:inline}}.hc2 b{font-weight:700;color:#111}
+.hc3 p{margin:0 0 6px}.hc3 ul{list-style:none;margin:0;padding:0}
+.hc3 li{font:400 14.5px/1.75 'Geist Mono',ui-monospace,monospace;color:#111}
+.hc3 li:before{content:"→";color:var(--blue);margin-right:10px}
+.hcard.hc1{background:rgba(237,236,227,.6)}.hcard.hc2{background:rgba(222,204,178,.6)}.hcard.hc3{background:rgba(200,189,174,.6)}
+@media(min-width:761px){
+ .hero2{min-height:calc(100vh - 41px)!important;padding:3vh 0!important;background-position:22% 0!important;background-size:cover!important;display:flex;align-items:center}
+ .hero2 .wrap{max-width:none!important;padding:0!important;width:100%}
+ .hcards{display:flex!important;flex-direction:column;align-items:flex-end;width:100%!important;margin:0!important}
+ .hcards>.hcard{margin:0 0 1.6vh 0}
+ .hcards>.hcard:nth-child(1){margin-right:6vw;width:39vw}
+ .hcard.hc1{margin-right:3vw;width:33vw}
+ .hcard.hc2{margin-right:4.5vw;width:max-content}
+ .hcard.hc2 span{display:block;white-space:nowrap}
+ .hcard.hc3{margin-right:34vw;width:max-content;margin-bottom:0}
+}
+@media(max-width:760px){
+ .hero2{position:relative;display:block;min-height:0!important;padding:0 0 28px!important;background:none!important;overflow:hidden}
+ .hero2:before{content:"";display:block!important;position:absolute;left:0;right:0;top:0;height:100svh;margin:0!important;background:url(media/eran.jpg) 22% 0/cover no-repeat!important}
+ .hero2:after{content:"";position:absolute;left:0;right:0;top:calc(100svh - 120px);height:120px;background:linear-gradient(transparent,var(--bg))}
+ .hero2 .wrap{position:relative;z-index:1;padding-top:58svh}
+ .hcards{display:block!important;width:auto!important;margin:0!important}
+ .hcard{padding:16px 18px!important;margin-bottom:10px}
+ .hcards>.hcard:nth-child(1){width:80%}
+ .hcard.hc1{margin-left:14%;width:86%}
+ .hcard.hc2{margin-left:3%;width:92%}
+ .hcard.hc3{margin-left:0;width:82%}
+ .hc2 p{font-size:14.5px}
+}
+.vlay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:28px}
+.vlay h2{margin-bottom:18px}
+.vfig{margin:0}.vfig video{display:block;height:calc(100vh - 150px);aspect-ratio:720/1280;width:auto;object-fit:cover;border-radius:14px;background:#000}
+.vfig figcaption{font:400 13px 'Geist Mono',monospace;color:var(--mute);margin-top:8px}
+@media(max-width:760px){.vlay{grid-template-columns:1fr}.vfig video{height:auto;width:100%;max-height:78vh}}
+.phone-note{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(340px,88vw);flex-direction:column;text-align:center;gap:14px!important;background:var(--blue)!important;color:#fff!important;padding:24px 22px!important;font-size:16px!important;line-height:1.5;border-radius:16px!important;box-shadow:0 0 0 100vmax rgba(10,14,25,.55),0 20px 50px rgba(0,0,0,.35)!important}
+.phone-note button{margin:0!important;background:#fff!important;color:var(--blue)!important;border-radius:999px!important;padding:10px 20px!important;font:600 15px inherit!important;min-height:44px}
+@media(min-width:761px){#contact{min-height:0!important;aspect-ratio:1800/1198;max-height:none}#contact>img{height:100%!important;object-position:50% 50%!important}#contact:before{display:none!important}}
+.ccap{position:absolute;right:max(5vw,16px);bottom:14px;z-index:2;font:400 12px 'Geist Mono',monospace;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@media(max-width:760px){.ccap{position:static;display:block;color:var(--mute);text-shadow:none;padding:6px max(5vw,16px) 0}}
+.split .head.l{text-align:right;padding-right:72px}.split .head.r{padding-left:62px}
+.split .end{grid-column:1;position:relative;text-align:right;padding:40px 72px 0 0}
+.split .end .s1{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:0 0 6px;max-width:none}
+.split .end .s2{font-weight:700;font-size:clamp(28px,3.2vw,46px);line-height:1.05;margin:0;max-width:none}
+.split .end i.edot{position:absolute;right:28px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+@media(max-width:760px){.split{display:block;padding-top:8px}.split>svg.tree{display:none}
+ .split .qlist.pro .qrow{grid-template-columns:40px 1fr 96px}.split .qlist.pro .qrow .dot{order:0}.split .qlist.pro .qrow>span:not(.dot){order:1}.split .qlist.pro .qrow .th{order:2}
+ .split .qlist.pro li.first-open:before{margin-left:72px}
+ .split .head.l{text-align:left;padding:0 0 0 16px}.split .head.r{padding:28px 0 0 16px}
+ .split .qlist.diy .qrow{grid-template-columns:32px 1fr 84px}.split .qlist.diy .th{width:84px;height:64px}
+ .split .end{text-align:left;padding:36px 0 0 16px}.split .end i.edot{display:none}}
+.qlist:before{bottom:auto;height:var(--lh,90%)}
+#ov{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(28px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+#ov.open{opacity:1;transform:none;pointer-events:auto}
+body.lock{overflow:hidden}
+.ovbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ovbar button{font:500 14px 'IBM Plex Sans',sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+.ovbar .pos{font:500 13px 'Geist Mono',monospace;color:var(--mute);margin-left:auto}
+.ovbody>section{display:none}.ovbody>section.cur{display:block}
+.ovnext{display:block;margin:10px auto 70px;max-width:min(1180px,92vw);text-align:left;font:600 18px 'IBM Plex Sans',sans-serif;border:1px solid var(--line);background:color-mix(in srgb,var(--blue) 5%,var(--bg));color:var(--ink);border-radius:14px;padding:18px 20px;cursor:pointer}
+nav .wrap{flex-wrap:nowrap!important}nav .tools{order:0!important;width:auto!important;margin-left:auto;display:flex;align-items:center;flex-wrap:nowrap}nav .tools a{white-space:nowrap}
+@media(min-width:761px){.about-hero>img{bottom:auto;height:min(92vh,860px)}.about-hero:before{content:"";position:absolute;left:0;right:0;top:calc(min(92vh,860px) - 160px);height:160px;background:linear-gradient(transparent,var(--bg));z-index:1}.about-card{z-index:2}}
+@media(min-width:761px){#contact{justify-content:flex-start}#contact:after{background:linear-gradient(270deg,transparent 35%,color-mix(in srgb,var(--bg) 82%,transparent) 58%,var(--bg) 80%)}#contact .about-card{margin-right:0;margin-left:max(0px,calc((100vw - 1240px)/2 - 5vw))}}
+.mailcopy{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:copy}.mailcopy:hover{color:var(--blue)}.copied{color:var(--blue);font-size:13px;margin-left:8px}
+.ct-p{font:400 14.5px/1.65 'Geist Mono',ui-monospace,monospace;color:var(--ink)}
+.pubd{margin-top:22px;border-top:1px solid var(--line)}
+.pubd summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 0 4px}
+.pubd summary::-webkit-details-marker{display:none}
+.pubd summary span{font-weight:700;font-size:17px}.pubd summary span:after{content:" +";color:var(--blue)}.pubd[open] summary span:after{content:" −"}
+.pubd summary small{font:500 12px 'Geist Mono',monospace;color:var(--mute)}
+.pubd .pubs li.tl{display:grid;grid-template-columns:64px 1fr;column-gap:12px;padding:10px 0 10px 0;border-top:0}
+.pubd .pubs li.tl>.yr{grid-row:1/span 4;font:600 13px 'Geist Mono',monospace;color:var(--blue);padding-top:2px}
+.pubd .pubs li.tl>*:not(.yr){grid-column:2}
+.pubd .pubs li.tl .num{position:static;font-size:12px}
+.pubd .pubs li[id],.pubd .pubs li.pat{padding-left:0}
+.pubd .pubs li.tl a{font-weight:600;line-height:1.35}
+.pubd .pubs li.tl .au{font-size:13px}.pubd .pubs li.tl .au .me{font-size:13.5px}
+.pubd .pubs li.pat{font-weight:600}
+.ovnext small{display:block;font:500 12px 'Geist Mono',monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+</style>
 </head>
 <body>
 
@@ -240,20 +384,16 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 .stats span{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.hero .top{grid-template-columns:1fr}.hero img{height:300px}}
 </style>
-<header class="band hero"><div class="wrap">
- <div class="top">
-  <h1 id="headline" aria-label="Before I build, I ask."><span class="final">Before I build,<br>I ask.</span></h1>
-  <div class="lede">
-   <p>I specialise in 3D technologies and how they're used in surgery. What I do best is ask the questions that lead to a better understanding of the problem. I love making things that are both beautiful and useful; both matter to me equally, because each one serves the other.</p>
-   <p style="margin:0">This site is meant to show how I think: how I get users talking, how I take problems apart, and how I build solutions.</p>
+<header class="band hero2"><div class="wrap">
+ <div class="hcards">
+  <div class="hcard"><h1 id="headline" aria-label="Before I build, I ask."><span class="final">Before I build,<br>I ask.</span></h1></div>
+  <div class="hcard hc1">
+   <p class="nm">Eran Golden</p>
+   <p class="ln">CTO &amp; lead engineer · Levin Center for Surgical Innovation and 3D Printing, Tel Aviv Sourasky Medical Center</p>
+   <p class="ln">B.Sc. Materials Engineering · Ben-Gurion University</p>
   </div>
- </div>
- <img src="media/90550-close-up.jpg" alt="Close-up of a 3D-printed titanium lattice implant with a polished flange">
- <div class="stats">
-  <div><b>~200</b><span>patient-specific implants designed</span></div>
-  <div><b>400+</b><span>surgical planning cases</span></div>
-  <div><b>22</b><span>clinical specialties</span></div>
-  <div><b>9 years</b><span>inside one hospital's operating rooms</span></div>
+  <div class="hcard hc2"><p><span>I specialise in 3D technologies and how they're used in surgery.</span> <span>What I do best is <b>ask the questions that lead to a better understanding of the problem</b>.</span> <span>I love making things that are both <b>beautiful and useful</b>; both matter to me equally,<br class="dk"> because each one serves the other.</span></p></div>
+  <div class="hcard hc3"><p>This site shows how I think:</p><ul><li>how I get users talking</li><li>how I take problems apart</li><li>how I build solutions</li></ul></div>
  </div>
 </div></header>
 <section class="band storymap" id="map"><div class="wrap">
@@ -373,6 +513,14 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   <div class="viewer" data-case="90335" data-cap="Deformity correction of the tibia" style="height:640px"><img class="poster" src="posters/90335.webp" alt=""></div>
  </div>
  <div class="pair"><figure class="pair-item"><div class="car-media fit" style="aspect-ratio:576/1024"><img src="media/90335-plate-on-model.jpg" alt="An off-the-shelf plate bent on a printed model of the corrected tibia" loading="lazy"></div><figcaption>An off-the-shelf plate, bent by hand on the printed corrected bone.</figcaption></figure><figure class="pair-item"><div class="car-media fit" style="aspect-ratio:537/848"><img src="media/90335-plate-ct.jpg" alt="CT slice of the printed model with the bent plate" loading="lazy"></div><figcaption>The model and plate are CT-scanned, so the bend comes back into CAD.</figcaption></figure></div>
+
+ <div class="car" data-label="Photos">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1066"><img src="media/01-planning.jpg" alt="Eran and a surgeon planning at the computer, Eran holding a printed implant model" loading="lazy"></div><figcaption>Planning at the computer with the surgeon.</figcaption></figure>
+   <figure class="car-item gfx"><div class="car-media" style="aspect-ratio:1600/1067"><img src="media/01-jig.jpg" alt="A printed guide held on the bone during surgery" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation.<br><u>Show</u></span></button></div><figcaption>In surgery: the printed guide on the bone.</figcaption></figure>
+  </div>
+ </div>
 </div></section>
 
 <div class="bridge"><span class="knot"></span><p>Guides helped surgeons cut where they had planned. But sometimes, after the cut, nothing in any catalogue could fill the gap.</p></div>
@@ -384,6 +532,15 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
    <p>Because it had to fit one patient and correct one deformity. Twenty years after a benign tumour was removed from the fibula, the bone had shortened and the ankle had tilted out of line. We removed the segment that still held the old cement and replaced it with an implant slightly longer than what came out, so it pushed the ankle back into place. No catalogue implant is made to do that.</p><p>It was our lab's first implant, and the first I modelled.</p>
   </div>
   <div class="viewer" data-case="00270" data-cap="Lateral malleolus" style="height:600px"><img class="poster" src="posters/00270.webp" alt=""></div>
+ </div>
+
+ <div class="car" data-label="Photos">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1067"><img src="media/02-on-model.jpg" alt="The printed titanium implant on a printed model of the ankle" loading="lazy"></div><figcaption>The implant on a printed model of the ankle.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1067"><img src="media/02-implant-side.jpg" alt="The titanium implant from the side, with a screw" loading="lazy"></div><figcaption>The implant, printed in titanium.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1067"><img src="media/02-implant-top.jpg" alt="The titanium implant from above, with its screws" loading="lazy"></div><figcaption>From above, with its screws.</figcaption></figure>
+  </div>
  </div>
 </div></section>
 
@@ -400,6 +557,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="car" data-label="Weight-bearing implant">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1034"><img src="media/03-planning.jpg" alt="Eran and Dr. Solomon Dadia planning the implant at the computer, Eran holding a printed model of it" loading="lazy"></div><figcaption>Planning the implant with Dr. Solomon Dadia, who led the case.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1065"><img src="media/90550-model.jpg" alt="Printed bone models: the tumour in red, and the planned implant" loading="lazy"></div><figcaption>Planning models: the tumour in red, and the implant in place of the resected bone.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1065"><img src="media/90550-implant-1.jpg" alt="The titanium implant with its stem" loading="lazy"></div><figcaption>The implant: lattice body, polished flanges, a stem into the canal.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1065"><img src="media/90550-implant-2.jpg" alt="Side view of the implant" loading="lazy"></div><figcaption>Lattice where bone should grow in, smooth metal where screws and soft tissue meet it.</figcaption></figure>
@@ -430,6 +588,15 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   </div>
   <div class="viewer" data-case="90949" data-cap="Distal tibia" style="height:600px"><img class="poster" src="posters/90949.webp" alt=""></div>
  </div>
+
+ <div class="car" data-label="Photos">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/04-on-model.jpg" alt="The implant on a printed model of the lower leg" loading="lazy"></div><figcaption>The implant on a printed model of the lower leg.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/04-implant.jpg" alt="The titanium implant on its own" loading="lazy"></div><figcaption>Smooth along the shaft, lattice at both ends.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1200"><img src="media/04-implant-and-model.jpg" alt="The implant beside a printed planning model" loading="lazy"></div><figcaption>The implant beside a printed planning model.</figcaption></figure>
+  </div>
+ </div>
 </div></section>
 
 <style>
@@ -457,6 +624,8 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="car" data-label="Research">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1916/987"><img src="media/05-histology.jpg" alt="Stained cross-section of bone grown between the walls of a titanium lattice" loading="lazy"></div><figcaption>Six months after implantation in a sheep tibia: bone growing between the lattice walls. The white channels are where the titanium was. Masson-Goldner trichrome stain: green is mature bone, blue-purple younger bone, orange connective tissue. Part of the joint research with Prof. Lihi Adler-Abramovich&#39;s lab.</figcaption></figure>
+   <figure class="car-item"><div class="car-media" style="aspect-ratio:1/1"><video src="media/05-cbct.mp4" poster="media/05-cbct.jpg" muted playsinline loop autoplay preload="none"></video></div><figcaption>A CT scan of the implant and bone, removed at the end of the study: the lattice, slice by slice.</figcaption></figure>
    <figure class="car-item" style="flex-basis:min(92%,900px)"><div class="car-media fit" style="aspect-ratio:2000/1054"><img src="media/paper-fig1.jpg" alt="Figure 1 of the paper: the gyroid implant, how the hydrogel is introduced, and microscopy of the filled lattice" loading="lazy"></div><figcaption>Figure 1 from Rattner N., Perlis V., Golden E., et al., "3D-Printed Titanium Implants with Bioactive Peptide-Polysaccharide Scaffolds for Personalized Bone Reconstruction," Advanced Healthcare Materials, 2026, <a href="https://doi.org/10.1002/adhm.202505131">doi:10.1002/adhm.202505131</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
    <figure class="car-item" style="flex-basis:min(92%,860px)"><div class="car-media fit" style="aspect-ratio:1800/890"><img src="media/0527-gel.jpg" alt="Gyroid implants for the sheep trial before and after the hydrogel is applied" loading="lazy"></div><figcaption>Implants for the sheep trial, before and after the laboratory's hydrogel is applied.</figcaption></figure>
    <figure class="car-item tall gfx"><div class="car-media" style="aspect-ratio:1100/1467"><img src="media/0527-implant-and-block.jpg" alt="The removed bone block beside the coated implant" loading="lazy"><button class="warn" type="button"><span><b>Surgical photo</b>It shows an open operation on an animal.<br><u>Show</u></span></button></div><figcaption>The removed block of bone beside the coated implant that replaces it.</figcaption></figure>
@@ -477,6 +646,14 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   </div>
   <div class="viewer" data-case="91668" data-cap="Cranial implant, PEEK" style="height:520px"><img class="poster" src="posters/91668.webp" alt=""></div>
  </div>
+
+ <div class="car" data-label="Photos">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/06-on-skull.jpg" alt="A PEEK skull implant fitted to a printed skull model" loading="lazy"></div><figcaption>A PEEK skull implant on a printed skull model.</figcaption></figure>
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/900"><img src="media/06-as-printed.jpg" alt="A PEEK implant straight off the printer, still in its support structure" loading="lazy"></div><figcaption>Straight off the printer, still in its supports.</figcaption></figure>
+  </div>
+ </div>
 </div></section>
 
 <div class="bridge"><span class="knot"></span><p>Printing inside the hospital changed what we could offer. It also made us ask what else patients were simply putting up with.</p></div>
@@ -488,6 +665,14 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
    <p>Well, we don't have to anymore. In 2021 we became the first hospital in Israel to offer a printed splint: we scan the hand, model a fitted splint in minutes and print it the same day. The scan in this model is my own hand.</p><p>We published the pilot in paper <a class="ref" href="#pub-8">[8]</a>.</p><details class="more"><summary><span class="o">Read more</span><span class="c">Read less</span></summary><p>A plaster cast is heavy, itchy, and you can't shower in it. The technology came from Spentys, a Belgian start-up. We were among the first hospitals to prove it in patients, with a hand surgeon, in an IRB-approved study of 20 patients (SICOT-J, 2022). Until then, printed splints were mostly a premium service in private clinics. Our part was turning them into a stable service inside a public hospital: deciding who does what, when a doctor joins, where each part of the service sits, how patients book a slot, and the business model.</p></details>
   </div>
   <div class="viewer" data-case="Splint" data-cap="Splint fitted to a scan of my own hand" style="height:480px"><img class="poster" src="posters/Splint.webp" alt=""></div>
+ </div>
+
+ <div class="car" data-label="Photos">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1067"><img src="media/07-splint.jpg" alt="A clear printed splint on a wrist and hand" loading="lazy"></div><figcaption>A printed splint.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/07-my-hand.jpg" alt="A printed splint on my own forearm" loading="lazy"></div><figcaption>Testing one on my own arm.</figcaption></figure>
+  </div>
  </div>
 </div></section>
 
@@ -538,22 +723,46 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
 </div></section>
 
 <section class="band chap" id="making"><div class="wrap">
- <div class="grid2" style="margin-bottom:8px">
-  <div><div class="when">Outside the hospital</div><h2>Can I make the perfect espresso cup myself?</h2></div>
-  <div><p>Yes. A good cup is personal, and you feel it the moment you hold one: a thin wall, a comfortable size, an interesting glaze, light for how it looks, and a careful finish. These are mine.</p><p>The same standards of design and finish go into my woodwork.</p><p class="small">More pottery: <a href="https://eranpottery.pages.dev/">eranpottery.pages.dev</a></p></div>
+ <div class="vlay">
+  <div><div class="when">At home · Clay</div><h2>Can I make the perfect espresso cup myself?</h2><p>Yes. A good cup is personal, and you feel it the moment you hold one: a thin wall, a comfortable size, an interesting glaze, light for how it looks, and a careful finish. These are mine.</p><p class="small">More pottery: <a href="https://eranpottery.pages.dev/">eranpottery.pages.dev</a></p></div>
+  <figure class="vfig"><video src="media/making-wheel.mp4" poster="media/making-wheel.jpg" muted playsinline loop autoplay preload="metadata"></video><figcaption>Throwing a cylinder.</figcaption></figure>
  </div>
- <div class="car" data-label="Making">
+ <div class="car" data-label="At home · Clay">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
-   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/making-wheel.mp4" poster="media/making-wheel.jpg" controls muted playsinline loop preload="none"></video></div><figcaption>Throwing a cylinder.</figcaption></figure>
+   <figure class="car-item"><div class="car-media" style="aspect-ratio:1/1"><img src="media/making-cup-new.jpg" alt="A wheel-thrown espresso cup with a running glaze at the rim, on a wooden board" loading="lazy"></div><figcaption>An espresso cup in a desert dune glaze: thin wall, flared rim.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-mug.jpg" alt="A glazed stoneware mug beside a steel ruler" loading="lazy"></div><figcaption>Mug, stoneware.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-cup.jpg" alt="A glazed cup beside a ruler" loading="lazy"></div><figcaption>Cup.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-vase.jpg" alt="A tall vase with line decoration" loading="lazy"></div><figcaption>Vase.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-bowl.jpg" alt="A shallow bowl with layered glaze" loading="lazy"></div><figcaption>Bowl.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-signature.jpg" alt="The signed base of a bowl" loading="lazy"></div><figcaption>The foot, signed.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:953/1600"><img src="media/making-table.jpg" alt="A slim hallway table in solid wood" loading="lazy"></div><figcaption>Hallway table, solid wood.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/making-table-detail.jpg" alt="Close-up of the table top and leg joint" loading="lazy"></div><figcaption>The top and a leg joint.</figcaption></figure>
-   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/making-ctable.mp4" poster="media/making-ctable.jpg" controls muted playsinline loop preload="none"></video></div><figcaption>Sofa table: my design and finish, welded with a friend.</figcaption></figure>
+  </div>
+ </div>
+</div></section><section class="band chap" id="table"><div class="wrap">
+ <div class="grid2" style="margin-bottom:8px">
+  <div><div class="when">At home · Wood</div><h2>What if you can&#39;t fix it afterwards?</h2></div>
+  <div><p>Wood is the opposite of clay. On the wheel I can change a piece as I go; in wood every cut is final, so everything is decided before the first one. Measure twice, cut once.</p><p>A hallway table in African walnut, made in a woodworking course in 2017. The pottery on it is mine too.</p></div>
+ </div>
+ <div class="car" data-label="At home · Wood">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/table-3388.jpg" alt="A slim hallway table in African walnut with pottery on top" loading="lazy"></div><figcaption>Hallway table, African walnut.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/table-3390.jpg" alt="The joint between a leg and the apron" loading="lazy"></div><figcaption>A leg and the apron.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/table-3391.jpg" alt="The edge of the table top" loading="lazy"></div><figcaption>The top&#39;s edge.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/table-3392.jpg" alt="The table top from above" loading="lazy"></div><figcaption>The top from above.</figcaption></figure>
+  </div>
+ </div>
+</div></section><section class="band chap" id="ctable"><div class="wrap">
+ <div class="grid2" style="margin-bottom:8px">
+  <div><div class="when">At home · Steel and wood</div><h2>Can one table do three jobs?</h2></div>
+  <div><p>My living room is small. There&#39;s no space for a coffee table, a dining table and a desk, so everything happens in one room, in front of the same sofa. I needed one table that fits exactly that: it slides under the sofa, so the top sits right over the seat.</p><p>The challenge was the steel frame. I had never designed in steel or welded before. I drew it, had the steel cut to my measurements, recut what came back wrong, and welded the corners with a friend. The top is African walnut, finished with shellac. It came out exactly as I wanted.</p></div>
+ </div>
+ <div class="car" data-label="At home · Steel and wood">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/making-ctable.mp4" poster="media/making-ctable.jpg" controls muted playsinline loop preload="none"></video></div><figcaption>From sketch to sofa, in 18 seconds.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/ctable-in-use.mp4" poster="media/ctable-in-use.jpg" muted playsinline loop autoplay preload="none"></video></div><figcaption>The smile gives away the satisfaction.</figcaption></figure>
+   <figure class="car-item"><div class="car-media" style="aspect-ratio:1400/1333"><img src="media/ctable-roof.jpg" alt="The C-shaped table: black steel frame and a walnut top" loading="lazy"></div><figcaption>Steel frame, African walnut top, shellac finish.</figcaption></figure>
   </div>
  </div>
 </div></section>
@@ -605,7 +814,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   <p class="credit-text">The titanium cases were led by Dr. Solomon Dadia; Sharon-Tuvia prints and finishes the titanium. The hydrogel in chapter 05 is the work of Prof. Lihi Adler-Abramovich's lab at Tel Aviv University (first author: Noam Rattner).</p>
 </div></section>
 
-<div class="phone-note" id="phoneNote" hidden><span>This portfolio is best viewed on a computer, where you can turn the 3D models.</span><button type="button" aria-label="Close">✕</button></div>
+<div class="phone-note" id="phoneNote" hidden><span>Switching to a bigger screen is highly recommended for the full experience.</span><button type="button">Continue on my phone</button></div>
 <footer class="band" style="padding-block:26px;border-top:1px solid var(--line)"><div class="wrap small">Eran Golden · Tel Aviv · Models come from real cases with identifying data removed. Surgical images are shown with patient consent.</div></footer>
 
 <script>
@@ -788,6 +997,7 @@ document.querySelectorAll('.viewer').forEach(v=>io.observe(v));
   setTimeout(ty,400);
  }
  /* the thread */
+ return;
  const story=document.getElementById('story'),svg=story.querySelector('.thread'),track=svg.querySelector('.track'),ink=svg.querySelector('.ink');
  let L=0,top0=0,H=0,knots=[];
  function build(){
@@ -849,5 +1059,87 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)re
   q.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));q.set('rnd',Math.random().toString(36).slice(2));
   new Image().src=u.toString()}catch(e){}})();
 </script>
-</body>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Case"><div class="ovbar"><button id="ovClose">← Map</button><span class="pos" id="ovPos"></span><button id="ovPrev" aria-label="Previous case">‹</button><button id="ovNext" aria-label="Next case">›</button></div><div class="ovbody" id="ovBody"></div><button class="ovnext" id="ovFoot"></button></div>
+<script>
+(()=>{const ROWS=[["guides", "Planning a deformity correction in a child's leg in 3D, and the printed guide that carries it out.", "posters/t01.jpg"], ["first", "Our first implant: replacing a segment of a shortened fibula to bring the ankle back into line.", "posters/t02.jpg"], ["weight", "A titanium implant in the bone that carries every step, and why it's full of holes.", "posters/t03.jpg"], ["gyroid", "An implant in the lower tibia, where tendons glide over the metal.", "posters/t04.jpg"], ["carrier", "A bioactive filling that helps bone grow into the lattice.", "posters/t05.jpg"], ["peek", "Printing PEEK skull implants inside the hospital.", "posters/t06.jpg"], ["splint", "Printed splints for wrist and hand fractures.", "posters/t07.jpg"], ["xr", "Following a surgical plan where there's no bone to rest a guide on.", "posters/t08.jpg"], ["shape", "An implant that could go in folded and open up inside the bone.", "posters/t09.jpg"]],DIY=[["making", "Six years at the wheel, after a thin wall and a good glaze.", "posters/tcup.jpg", "Clay", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z\"/><path d=\"M17 10h1.5a2.5 2.5 0 0 1 0 5H17\"/><path d=\"M9 3.5c0 1 1 1 1 2M12.5 3.5c0 1 1 1 1 2\"/></svg>"], ["table", "A hallway table in African walnut, where every cut is final.", "posters/twood.jpg", "Wood", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 6.5h20M4.5 9.5h15M7 6.5v3M17 6.5v3M5.5 9.5V21M18.5 9.5V21\"/></svg>"], ["ctable", "One table for eating, working and resting, in a small living room.", "posters/tctable.jpg", "Steel and wood", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 5.5h11\" stroke-width=\"3\"/><path d=\"M7 4.5V19.5h11\"/></svg>"]];
+ const icon=id=>{const t=document.querySelector('nav a.tool[href="#'+id+'"] svg');return t?t.outerHTML:''};
+ const sec=id=>document.getElementById(id);
+ const q=id=>sec(id).querySelector('h2').innerHTML.trim();
+ const num=id=>{const n=sec(id).querySelector('.when .n');return n?n.textContent.trim():''};
+ // the map, right after the hero
+ const map=document.createElement('section');map.className='band qmap';map.id='questions';
+ map.innerHTML='<div class="wrap"><h2>What I asked, and what I built</h2><p class="sub">Selected projects, and the questions that made them work. The last two are still open, and they&#39;re the problems I&#39;m most curious to solve.</p><div class="split"><svg class="tree" aria-hidden="true"></svg><div class="colL"><p class="head l"><b>As an engineer</b><span>in the hospital</span></p><ol class="qlist pro"></ol></div><div class="colR"><p class="head r"><b>As a maker</b><span>at home</span></p><ol class="qlist diy"></ol></div><div class="end"><i class="edot"></i><p class="s1">The best questions I&#39;ve asked came from the edge of what I knew.</p><p class="s2">I&#39;m looking for a bigger edge.</p></div></div></div>';
+ const olP=map.querySelector('.pro'),olD=map.querySelector('.diy');
+ const row=(ol,id,a,th,cls,n,ic)=>{const li=document.createElement('li');if(cls)li.className=cls;
+  li.innerHTML='<button class="qrow" data-id="'+id+'"><span class="dot">'+(ic||icon(id))+'</span><span><span class="n">'+n+'</span><div class="qq">'+q(id)+'</div><div class="a">'+a+'</div></span><img class="th" src="'+th+'" alt="" loading="lazy"></button>';ol.appendChild(li)};
+ ROWS.forEach(([id,a,th],k)=>row(olP,id,a,th,(k===7||k===8)?'open-q'+(k===7?' first-open':''):'',num(id)));
+ DIY.forEach(([id,a,th,lab,ic])=>row(olD,id,a,th,'',lab,ic));
+ const sm=document.getElementById('map');sm.parentNode.insertBefore(map,sm);
+ // the tree: one trunk that splits into two branches and joins again at the end
+ const split=map.querySelector('.split'),svg=split.querySelector('svg.tree');
+ function tree(){if(innerWidth<=760){svg.innerHTML='';return}
+  const R0=split.getBoundingClientRect(),c=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2-R0.left,r.top+r.height/2-R0.top]};
+  const dP=[...olP.querySelectorAll('.dot')],dD=[...olD.querySelectorAll('.dot')];if(!dP.length)return;
+  const xl=c(dP[0])[0],xr=c(dD[0])[0],xm=(xl+xr)/2,yl0=c(dP[0])[1],yr0=c(dD[0])[1],ed=split.querySelector('.edot'),[,ye]=c(ed),yrl=c(dD[dD.length-1])[1];
+  const st='fill="none" stroke="var(--blue)" stroke-width="2"';
+  svg.innerHTML='<path '+st+' opacity=".85" d="M'+xm+' -18 V10 C'+xm+' 34 '+xl+' 26 '+xl+' 50 V'+ye+'"/>'+
+   '<path '+st+' opacity=".45" d="M'+xm+' 10 C'+xm+' 34 '+xr+' 26 '+xr+' 50 V'+(ye-70)+' C'+xr+' '+(ye-30)+' '+xl+' '+(ye-40)+' '+xl+' '+(ye-6)+'"/>';
+  ed.style.right=((split.querySelector('.end').getBoundingClientRect().right-R0.left)-xl-7)+'px';}
+ addEventListener('resize',tree);addEventListener('load',tree);setTimeout(tree,50);setTimeout(tree,600);
+ // move the cases into the overlay
+ const ov=document.getElementById('ov'),body=document.getElementById('ovBody');
+ const ids=ROWS.map(r=>r[0]),dids=DIY.map(r=>r[0]);[...ids,...dids].forEach(id=>body.appendChild(sec(id)));
+ const chain=id=>ids.includes(id)?ids:dids;
+ let cur=null,pushed=false;
+ function show(id,push){const L=chain(id),i=L.indexOf(id);if(i<0)return;cur=id;const side=L===dids;
+  body.querySelectorAll(':scope>section').forEach(s=>s.classList.toggle('cur',s.id===id));
+  document.getElementById('ovPos').textContent=(side?'At home · ':'')+(i+1)+' / '+L.length;
+  document.getElementById('ovPrev').disabled=i===0;document.getElementById('ovNext').disabled=i===L.length-1;
+  const f=document.getElementById('ovFoot');if(i<L.length-1){const n=L[i+1];f.style.display='';f.innerHTML='<small>'+(side?'Next':'Next question')+'</small>'+(num(n)?num(n)+' · ':'')+q(n)+' →';f.onclick=()=>show(n,'replace')}else{f.style.display='';f.innerHTML='<small>Back</small>All questions →';f.onclick=close}
+  ov.classList.add('open');document.body.classList.add('lock');ov.scrollTop=0;
+  if(push==='push'){history.pushState({ov:id},'','#'+id);pushed=true}else if(push==='replace'){history.replaceState({ov:id},'','#'+id)}}
+ function hide(){ov.classList.remove('open');document.body.classList.remove('lock');cur=null;setTimeout(()=>{if(!cur)body.querySelectorAll(':scope>section').forEach(s=>s.classList.remove('cur'))},320)}
+ function close(){if(pushed){pushed=false;history.back()}else{hide();history.replaceState(null,'',location.pathname+location.search)}}
+ map.addEventListener('click',e=>{const b=e.target.closest('.qrow');if(b)show(b.dataset.id,'push')});
+ document.getElementById('ovClose').onclick=close;
+ document.getElementById('ovPrev').onclick=()=>{const L=chain(cur),i=L.indexOf(cur);if(i>0)show(L[i-1],'replace')};
+ document.getElementById('ovNext').onclick=()=>{const L=chain(cur),i=L.indexOf(cur);if(i<L.length-1)show(L[i+1],'replace')};
+ addEventListener('popstate',e=>{if(e.state&&e.state.ov)show(e.state.ov);else hide()});
+ addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&!e.target.closest('input,.viewer'))document.getElementById('ovNext').click();else if(e.key==='ArrowLeft'&&!e.target.closest('input,.viewer'))document.getElementById('ovPrev').click()});
+ // links from a case to the publications: close first, then scroll
+ body.addEventListener('click',e=>{const a=e.target.closest('a[href^="#pub-"],a[href="#publications"]');if(!a)return;e.preventDefault();const t=a.getAttribute('href');close();setTimeout(()=>{const el=document.querySelector(t);const d=el&&el.closest('details');if(d)d.open=true;if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)}},350)});
+ // About: implant photo; publications and credits fold into the About card
+ const ab=document.getElementById('about'),ai=ab.querySelector(':scope>img');ai.src='media/contact-talk.jpg';ai.insertAdjacentHTML('afterend','<span class="ccap">At the CAOS annual meeting 2026, Japan</span>');ai.alt='Eran speaking at a lectern at a conference';ai.style.objectPosition='72% 30%';
+ const card=ab.querySelector('.about-card');
+ [...card.children].forEach(c=>{if(!c.classList.contains('links'))c.remove()});
+ card.insertAdjacentHTML('afterbegin','<h2 style="margin-bottom:16px">Contact</h2>');
+ card.insertAdjacentHTML('beforeend','<p class="ct-p" style="margin-top:14px"><button type="button" class="mailcopy" title="Click to copy">erangolden@gmail.com</button> <span class="copied" aria-live="polite"></span></p>');
+ const mb=card.querySelector('.mailcopy'),ms=card.querySelector('.copied');
+ mb.addEventListener('click',async()=>{const t='erangolden@gmail.com';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){const r=document.createRange();r.selectNodeContents(mb);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}
+  ms.textContent=ok?'Copied \u2713':'Press Ctrl+C to copy';clearTimeout(mb._t);mb._t=setTimeout(()=>ms.textContent='',2200)});
+ ab.id='contact';const na=document.querySelector('nav a[href="#about"]');if(na){na.href='#contact';na.textContent='Contact'}
+ const pb=document.getElementById('publications'),cr=document.getElementById('credits');
+ const ul=pb.querySelector('ul.pubs');let last='';
+ ul.querySelectorAll('li[id]').forEach(li=>{const sp=[...li.querySelectorAll(':scope>span:not(.au):not(.num)')].pop();const m=sp.textContent.match(/^(.*),\s*(\d{4})$/);if(!m)return;sp.textContent=m[1];const nn=li.querySelector(':scope>.num');if(nn){sp.prepend(nn.textContent+' ');nn.remove()}const y=document.createElement('span');y.className='yr';y.textContent=m[2]===last?'':m[2];last=m[2];li.prepend(y);li.classList.add('tl')});
+ const pat=ul.querySelector('li.pat');if(pat){const y=document.createElement('span');y.className='yr';y.textContent='Patent';pat.prepend(y);pat.classList.add('tl');ul.prepend(pat)}
+ const det=document.createElement('details');det.className='pubd';det.id='publications';pb.removeAttribute('id');
+ det.innerHTML='<summary><span>Publications</span><small>8 selected and a patent · 17 on Google Scholar</small></summary>';
+ det.appendChild(ul);card.appendChild(det);
+ const ct=cr.querySelector('.credit-text');const fw=document.querySelector('footer .wrap');fw.appendChild(document.createElement('br'));fw.appendChild(document.createTextNode(ct.textContent));
+ pb.remove();cr.remove();
+ // top bar: map link
+ const tb=document.querySelector('nav .tools');const ml=document.createElement('a');ml.href='#questions';ml.textContent='Questions';ml.style.cssText='font-size:15px;margin-right:18px;color:inherit;text-decoration:none';tb.prepend(ml);
+ const h0=location.hash.slice(1);if(ids.includes(h0)||dids.includes(h0)){history.replaceState({ov:h0},'','#'+h0);show(h0)}
+})();
+</script>
+<script>
+(()=>{const vs=[...document.querySelectorAll('video')];
+ vs.forEach(v=>{v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.removeAttribute('autoplay');v.preload='metadata'});
+ const blocked=v=>{const g=v.closest('.gfx');return g&&!g.classList.contains('shown')};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!blocked(v)){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});
+ vs.forEach(v=>io.observe(v));
+ document.addEventListener('click',e=>{const b=e.target.closest('.warn');if(!b)return;setTimeout(()=>{const v=b.parentElement.querySelector('video');if(v){const p=v.play();p&&p.catch(()=>{})}},50)});
+})();
+</script></body>
 </html>
