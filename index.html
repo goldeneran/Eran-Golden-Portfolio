@@ -171,7 +171,7 @@ a.ref:hover{text-decoration:underline}
 .hcards{margin-left:auto;width:min(560px,100%);display:grid;gap:14px}
 .hcard{background:color-mix(in srgb,var(--bg) 52%,transparent);backdrop-filter:blur(8px) saturate(1.1);-webkit-backdrop-filter:blur(8px) saturate(1.1);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:18px;padding:22px 26px}
 .hcard h1{margin:0;font-size:clamp(40px,5vw,64px);line-height:1.02}
-.hcard p{font:400 14.5px/1.65 'Geist Mono',ui-monospace,monospace;margin:0 0 12px}
+.hcard p{font:400 min(17px,1.2vw)/1.65 'Geist Mono',ui-monospace,monospace;margin:0 0 12px}
 .hcard p{color:var(--ink)}
 @media(max-width:760px){.hero2{min-height:0;display:block;padding:64px 0 24px;background:none}
  .hero2:before{content:"";display:block;height:64vw;margin:-64px 0 -48px;background:url(media/eran.jpg) 18% 0/cover no-repeat}
@@ -227,11 +227,11 @@ nav .tools .tool,.hero .stats,.storymap,.bridge,#story .thread,.go{display:none!
 .split .qlist.diy .a{font-size:14px}
 .split .head{margin:0 0 14px}.split .head b{display:block;font-weight:700;font-size:clamp(20px,1.9vw,24px);line-height:1.15;color:var(--ink)}.split .head span{display:block;font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--mute);margin-top:3px}
 .hcard{box-shadow:0 18px 40px -18px rgba(60,40,20,.4),0 2px 6px rgba(60,40,20,.1);position:relative}
-.hc1 p{margin:0;font:400 13.5px/1.6 'Geist Mono',ui-monospace,monospace;color:#4a4540}
-.hc1 .nm{font-weight:700;font-size:17px;color:#111;margin-bottom:4px}
-.hc2 p{margin:0;max-width:none!important;font-size:min(15px,1.02vw)}.hc2 span{margin-bottom:.35em}.hc2 span:last-child{margin-bottom:0}br.dk{display:none}@media(min-width:761px){br.dk{display:inline}}.hc2 b{font-weight:700;color:#111}
+.hc1 p{margin:0;font:400 min(16px,1.15vw)/1.6 'Geist Mono',ui-monospace,monospace;color:#4a4540}
+.hc1 .nm{font-weight:700;font-size:min(20px,1.42vw);color:#111;margin-bottom:4px}
+.hc2 p{margin:0;max-width:none!important;font-size:min(18px,1.22vw)}.hc2 span{margin-bottom:.35em}.hc2 span:last-child{margin-bottom:0}br.dk{display:none}@media(min-width:761px){br.dk{display:inline}}.hc2 b{font-weight:700;color:#111}
 .hc3 p{margin:0 0 6px}.hc3 ul{list-style:none;margin:0;padding:0}
-.hc3 li{font:400 14.5px/1.75 'Geist Mono',ui-monospace,monospace;color:#111}
+.hc3 li{font:400 min(17px,1.2vw)/1.75 'Geist Mono',ui-monospace,monospace;color:#111}
 .hc3 li:before{content:"→";color:var(--blue);margin-right:10px}
 .hcard.hc1{background:rgba(237,236,227,.6)}.hcard.hc2{background:rgba(222,204,178,.6)}.hcard.hc3{background:rgba(200,189,174,.6)}
 @media(min-width:761px){
@@ -240,7 +240,9 @@ nav .tools .tool,.hero .stats,.storymap,.bridge,#story .thread,.go{display:none!
  .hcards{display:flex!important;flex-direction:column;align-items:flex-end;width:100%!important;margin:0!important}
  .hcards>.hcard{margin:0 0 1.6vh 0}
  .hcards>.hcard:nth-child(1){margin-right:6vw;width:39vw}
- .hcard.hc1{margin-right:3vw;width:33vw}
+ .hcard.hc1{margin-right:3vw;width:max-content}
+ .hc1 .nw{display:block;white-space:nowrap}
+ .hc1 p{max-width:none!important}
  .hcard.hc2{margin-right:4.5vw;width:max-content}
  .hcard.hc2 span{display:block;white-space:nowrap}
  .hcard.hc3{margin-right:34vw;width:max-content;margin-bottom:0}
@@ -256,7 +258,8 @@ nav .tools .tool,.hero .stats,.storymap,.bridge,#story .thread,.go{display:none!
  .hcard.hc1{margin-left:14%;width:86%}
  .hcard.hc2{margin-left:3%;width:92%}
  .hcard.hc3{margin-left:0;width:82%}
- .hc2 p{font-size:14.5px}
+ .hc2 p{font-size:16px}
+ .hcard p,.hc3 li{font-size:16px}.hc1 p{font-size:15px}.hc1 .nm{font-size:19px}
 }
 .vlay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:28px}
 .vlay h2{margin-bottom:18px}
@@ -307,6 +310,17 @@ nav .wrap{flex-wrap:nowrap!important}nav .tools{order:0!important;width:auto!imp
 .pubd .pubs li.tl .au{font-size:13px}.pubd .pubs li.tl .au .me{font-size:13.5px}
 .pubd .pubs li.pat{font-weight:600}
 .ovnext small{display:block;font:500 12px 'Geist Mono',monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+
+.recipe{margin-top:18px;border-top:1px solid var(--line)}
+.recipe summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:14px 0 4px}
+.recipe summary::-webkit-details-marker{display:none}
+.recipe summary span{font-weight:700;font-size:17px}.recipe summary span:after{content:" +";color:var(--blue)}.recipe[open] summary span:after{content:" −"}
+.recipe summary small{font:500 12px 'Geist Mono',monospace;color:var(--mute)}
+.recipe ul,.recipe ol{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6}.recipe ul{columns:2;column-gap:28px}.recipe ol{margin-top:14px}
+@media(max-width:760px){.recipe ul{columns:1}}
+.split .qlist.diy{gap:clamp(22px,4.5vh,56px)!important}
+.split .qlist.diy li.ig{padding-left:62px;font:500 13px 'Geist Mono',monospace}.split .qlist.diy li.ig a{color:var(--blue);text-decoration:none}
+.split .qlist.diy li.ig a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -389,7 +403,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   <div class="hcard"><h1 id="headline" aria-label="Before I build, I ask."><span class="final">Before I build,<br>I ask.</span></h1></div>
   <div class="hcard hc1">
    <p class="nm">Eran Golden</p>
-   <p class="ln">CTO &amp; lead engineer · Levin Center for Surgical Innovation and 3D Printing, Tel Aviv Sourasky Medical Center</p>
+   <p class="ln"><span class="nw">CTO &amp; lead engineer · Levin Center for Surgical Innovation and 3D Printing,</span> Tel Aviv Sourasky Medical Center</p>
    <p class="ln">B.Sc. Materials Engineering · Ben-Gurion University</p>
   </div>
   <div class="hcard hc2"><p><span>I specialise in 3D technologies and how they're used in surgery.</span> <span>What I do best is <b>ask the questions that lead to a better understanding of the problem</b>.</span> <span>I love making things that are both <b>beautiful and useful</b>; both matter to me equally,<br class="dk"> because each one serves the other.</span></p></div>
@@ -650,6 +664,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="car" data-label="Photos">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
+   <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/06-peek-front.jpg" alt="A PEEK skull implant on a skull model, seen from the front" loading="lazy"></div><figcaption>From the front.</figcaption></figure>
    <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/06-on-skull.jpg" alt="A PEEK skull implant fitted to a printed skull model" loading="lazy"></div><figcaption>A PEEK skull implant on a printed skull model.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/900"><img src="media/06-as-printed.jpg" alt="A PEEK implant straight off the printer, still in its support structure" loading="lazy"></div><figcaption>Straight off the printer, still in its supports.</figcaption></figure>
   </div>
@@ -670,6 +685,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
  <div class="car" data-label="Photos">
   <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
   <div class="car-track">
+   <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1067"><img src="media/07-fitting.jpg" alt="Eran fitting a printed splint on a friend&#39;s forearm" loading="lazy"></div><figcaption>Fitting one on a friend.</figcaption></figure>
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1067"><img src="media/07-splint.jpg" alt="A clear printed splint on a wrist and hand" loading="lazy"></div><figcaption>A printed splint.</figcaption></figure>
    <figure class="car-item tall"><div class="car-media fit" style="aspect-ratio:1200/1600"><img src="media/07-my-hand.jpg" alt="A printed splint on my own forearm" loading="lazy"></div><figcaption>Testing one on my own arm.</figcaption></figure>
   </div>
@@ -738,6 +754,37 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
    <figure class="car-item"><div class="car-media fit" style="aspect-ratio:1600/1068"><img src="media/making-signature.jpg" alt="The signed base of a bowl" loading="lazy"></div><figcaption>The foot, signed.</figcaption></figure>
   </div>
  </div>
+</div></section><section class="band chap" id="wine"><div class="wrap">
+ <div class="grid2" style="margin-bottom:8px">
+  <div><div class="when">At home · Clay</div><h2>Can I throw six identical wine cups by hand?</h2></div>
+  <div><p>Most people, me included, prefer drinking wine from glass. But wine is drunk slowly, and it&#39;s nice to have a beautiful object on the table while you do.</p><p>An identical set is much harder than it looks. The same weight of clay isn&#39;t enough: every step has to repeat exactly, opening to the same width, pulling to the same height, thinning the wall to the same thickness. Without jigs, that&#39;s the real test of a potter.</p><p>The wheel is the part everyone pictures, but it&#39;s only the first step. Trimming needs the cups leather hard, which is hard to time with one studio day a week and the weather: too soft and they collapse, too dry and trimming takes forever. I used it to thin the walls further.</p><p>And here&#39;s what I learned: an identical set was never really what I wanted. It&#39;s a mark of skill, but I like it better when every cup comes out a little different and still clearly belongs to its set, through the shape or the glaze. I also like that there&#39;s only one of each.</p><p>Even if I wanted to repeat a piece, I couldn&#39;t, and not only because of my hands. I usually work with recycled clay, leftovers of different colours mixed differently every time. The studio mixes its own glazes, and the recipe drifts when an ingredient runs out or the supplier sends another brand. How a glaze comes out depends on its thickness, which depends on how long I dip and how thick the glaze is that day, and on how dry the piece was when it went in. Every cup is a one-off experiment I couldn&#39;t run twice.</p></div>
+ </div>
+ <div class="car" data-label="At home · Clay">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/wine-throwing.mp4" poster="media/wine-throwing.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>The part everyone films, forgetting there&#39;s (a lot) more to do after.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/wine-six-thrown.mp4" poster="media/wine-six-thrown.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>Six cups, one 3-hour session, the same weight of clay each.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/wine-trimming.mp4" poster="media/wine-trimming.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>Trimming at leather hard.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/wine-six-trimmed.mp4" poster="media/wine-six-trimmed.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>After trimming.</figcaption></figure>
+   <figure class="car-item"><div class="car-media" style="aspect-ratio:1600/1200"><img src="media/wine-glazed.jpg" alt="Six glazed stoneware wine cups, each slightly different" loading="lazy"></div><figcaption>Glazed.</figcaption></figure>
+  </div>
+ </div>
+</div></section><section class="band chap" id="ramen"><div class="wrap">
+ <div class="grid2" style="margin-bottom:8px">
+  <div><div class="when">At home · Clay</div><h2>Can I bring a trip to Japan home?</h2></div>
+  <div><p>I came back from my first trip to Japan wanting to keep some of it in my everyday life, and ramen was high on the list. Making it from scratch is a craft of its own, and not mine. So I bought the Ichiran kit.</p><p>Pottery, though, I know. So I threw bowls inspired by the ones I&#39;d eaten from in Japan. A ramen bowl needs room for broth, noodles and everything on top, so I carved the walls thinner from the inside: the bowl gains volume without getting bigger.</p><p>The stamp in the foot is supposed to say my name. I bought it at a tourist stall in a Kyoto market, so I can&#39;t be completely sure.</p></div>
+ </div>
+ <div class="car" data-label="At home · Clay">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/ramen-trimming.mp4" poster="media/ramen-trimming.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>Trimming the foot, then the stamp from Kyoto.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/ramen-inside.mp4" poster="media/ramen-inside.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>Carving from the inside, for more room.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/ramen-bisque.mp4" poster="media/ramen-bisque.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>After the first firing.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/ramen-glazed.jpg" alt="Glazed green ramen bowls on a studio table" loading="lazy"></div><figcaption>Glazed.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/ramen-cooking.mp4" poster="media/ramen-cooking.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>The kit does the soup.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/ramen-dinner.jpg" alt="A bowl of ramen with scallions and chopsticks in a handmade bowl" loading="lazy"></div><figcaption>Dinner.</figcaption></figure>
+  </div>
+ </div>
 </div></section><section class="band chap" id="table"><div class="wrap">
  <div class="grid2" style="margin-bottom:8px">
   <div><div class="when">At home · Wood</div><h2>What if you can&#39;t fix it afterwards?</h2></div>
@@ -765,6 +812,20 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
    <figure class="car-item"><div class="car-media" style="aspect-ratio:1400/1333"><img src="media/ctable-roof.jpg" alt="The C-shaped table: black steel frame and a walnut top" loading="lazy"></div><figcaption>Steel frame, African walnut top, shellac finish.</figcaption></figure>
   </div>
  </div>
+</div></section><section class="band chap" id="cookies"><div class="wrap">
+ <div class="grid2" style="margin-bottom:8px">
+  <div><div class="when">At home · Dough</div><h2>Can a cookie be ready whenever I am?</h2></div>
+  <div><p>This is probably the food people most connect with me. A few years ago I set out to make my ideal chocolate chip cookie, and I went about it the way only a pedantic materials engineer would: I didn&#39;t hunt for a secret ingredient, I tuned the ratios: butter to sugar, flour to fat, just enough baking soda. I changed one thing at a time and baked again until the structure was right. The pinch of cinnamon and handful of walnuts are only the twist; the ratios are the recipe.</p><p>The other trick is the freezer. I roll the dough into a log, wrap it in cling film and freeze it. That does two things. The dough is always ready: heat the oven, slice, and there are fresh cookies in minutes. And baking from frozen gives a texture you don&#39;t get from room-temperature dough.</p><p>These are the best cookies you&#39;ll ever eat. This whole site pales next to them.</p><details class="recipe"><summary><span>Golden Cookies</span><small>the recipe</small></summary><ul><li>200 g butter, very soft</li><li>130 g dark brown sugar, packed</li><li>2 eggs</li><li>½ tsp ground cinnamon</li><li>300 g plain white flour</li><li>1 tsp baking soda</li><li>1 tsp coarse salt</li><li>½ cup walnuts, roughly broken</li><li>250 g chocolate chips. Real chocolate, not &quot;chocolate-flavoured&quot; chips.</li></ul><ol><li>Beat the butter and sugar until they come together.</li><li>Add the eggs and mix, then the cinnamon and mix.</li><li>Sift the flour and baking soda into a separate bowl, pour into the first bowl and mix.</li><li>Add the salt, walnuts and chocolate chips.</li><li>Roll into a log, wrap in cling film and freeze. Slice and bake straight from the freezer.</li><li>Bake at 180°C for 8 minutes. This is the tricky part: it depends on your oven and how long you preheated it. Sometimes it takes 10 degrees more or less and a few more minutes.</li><li>Set a timer. You will forget, they will burn, and it will be sad.</li></ol></details></div>
+ </div>
+ <div class="car" data-label="At home · Dough">
+  <div class="car-head"><span class="cnt"></span><div class="car-nav"><button class="v-btn prev" aria-label="Previous">‹</button><button class="v-btn next" aria-label="Next">›</button></div></div>
+  <div class="car-track">
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/cookies-frozen.jpg" alt="Slices of frozen cookie dough on baking paper" loading="lazy"></div><figcaption>Sliced straight from the freezer. Hard as stone.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:1200/1600"><img src="media/cookies-oven.jpg" alt="A tray of chocolate chip cookies just out of the oven" loading="lazy"></div><figcaption>Out of the oven.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:720/1280"><video src="media/cookies-bowl.mp4" poster="media/cookies-bowl.jpg" muted playsinline loop preload="metadata"></video></div><figcaption>Into the bowl.</figcaption></figure>
+   <figure class="car-item tall"><div class="car-media" style="aspect-ratio:900/1600"><img src="media/cookies-espresso.jpg" alt="Cookies in a handmade bowl beside an espresso in a handmade cup, on a wooden table" loading="lazy"></div><figcaption>In a bowl and cup I made, on a table I built.</figcaption></figure>
+  </div>
+ </div>
 </div></section>
 
 <style>
@@ -790,6 +851,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
    <a href="Eran%20Golden%20CV.pdf">CV (PDF)</a>
    <a href="https://www.linkedin.com/in/eran-golden/">LinkedIn</a>
    <a href="https://scholar.google.com/citations?user=yv-lbtcAAAAJ&amp;hl=en">Google Scholar</a>
+   <a href="https://www.instagram.com/goldeneran/">Instagram</a>
   </div>
   <p style="margin-top:14px">erangolden@gmail.com</p>
  </div>
@@ -836,7 +898,7 @@ nav .about{margin-left:10px;color:var(--ink);text-decoration:none;font-size:15px
   tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
  }
  for(const w of document.querySelectorAll('.warn'))w.onclick=()=>{const f=w.closest('.gfx');f.classList.add('shown');const v=f.querySelector('video');if(v)v.preload='metadata'};
- for(const v of document.querySelectorAll('.car video'))v.addEventListener('play',()=>{for(const o of document.querySelectorAll('.car video'))if(o!==v)o.pause()});
+
 }
 </script>
 <script>
@@ -1053,15 +1115,23 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)re
 </script>
 <script>
 /* visit counter (GoatCounter): counts only on the live site, sends no cookies */
-(()=>{if(location.hostname!=='goldeneran.github.io'||navigator.webdriver)return;
- try{const u=new URL('https://erangolden.goatcounter.com/count');const q=u.searchParams;
-  q.set('p',location.pathname);q.set('t',document.title);q.set('r',document.referrer);q.set('q',location.search);
+(()=>{let skip=false;try{skip=localStorage.getItem('skipgc')==='t'}catch(e){}
+ if(location.hash==='#toggle-goatcounter'){skip=!skip;try{skip?localStorage.setItem('skipgc','t'):localStorage.removeItem('skipgc')}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);
+  const m=document.createElement('div');m.textContent=skip?'Visits from this browser are no longer counted.':'Visits from this browser are counted again.';
+  m.style.cssText='position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:999;background:#111;color:#fff;padding:12px 18px;border-radius:12px;font:500 15px sans-serif';
+  document.body.appendChild(m);setTimeout(()=>m.remove(),4000)}
+ const live=location.hostname==='goldeneran.github.io'&&!navigator.webdriver&&!skip;
+ const hit=(p,t,r)=>{if(!live)return;try{const u=new URL('https://erangolden.goatcounter.com/count');const q=u.searchParams;
+  q.set('p',p);q.set('t',t);q.set('r',r||'');q.set('q',location.search);
   q.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));q.set('rnd',Math.random().toString(36).slice(2));
-  new Image().src=u.toString()}catch(e){}})();
+  new Image().src=u.toString()}catch(e){}};
+ window.gcHit=(p,t)=>hit(p,t,'');
+ hit(location.pathname,document.title,document.referrer)})();
 </script>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Case"><div class="ovbar"><button id="ovClose">← Map</button><span class="pos" id="ovPos"></span><button id="ovPrev" aria-label="Previous case">‹</button><button id="ovNext" aria-label="Next case">›</button></div><div class="ovbody" id="ovBody"></div><button class="ovnext" id="ovFoot"></button></div>
 <script>
-(()=>{const ROWS=[["guides", "Planning a deformity correction in a child's leg in 3D, and the printed guide that carries it out.", "posters/t01.jpg"], ["first", "Our first implant: replacing a segment of a shortened fibula to bring the ankle back into line.", "posters/t02.jpg"], ["weight", "A titanium implant in the bone that carries every step, and why it's full of holes.", "posters/t03.jpg"], ["gyroid", "An implant in the lower tibia, where tendons glide over the metal.", "posters/t04.jpg"], ["carrier", "A bioactive filling that helps bone grow into the lattice.", "posters/t05.jpg"], ["peek", "Printing PEEK skull implants inside the hospital.", "posters/t06.jpg"], ["splint", "Printed splints for wrist and hand fractures.", "posters/t07.jpg"], ["xr", "Following a surgical plan where there's no bone to rest a guide on.", "posters/t08.jpg"], ["shape", "An implant that could go in folded and open up inside the bone.", "posters/t09.jpg"]],DIY=[["making", "Six years at the wheel, after a thin wall and a good glaze.", "posters/tcup.jpg", "Clay", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z\"/><path d=\"M17 10h1.5a2.5 2.5 0 0 1 0 5H17\"/><path d=\"M9 3.5c0 1 1 1 1 2M12.5 3.5c0 1 1 1 1 2\"/></svg>"], ["table", "A hallway table in African walnut, where every cut is final.", "posters/twood.jpg", "Wood", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 6.5h20M4.5 9.5h15M7 6.5v3M17 6.5v3M5.5 9.5V21M18.5 9.5V21\"/></svg>"], ["ctable", "One table for eating, working and resting, in a small living room.", "posters/tctable.jpg", "Steel and wood", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 5.5h11\" stroke-width=\"3\"/><path d=\"M7 4.5V19.5h11\"/></svg>"]];
+(()=>{const ROWS=[["guides", "Planning a deformity correction in a child's leg in 3D, and the printed guide that carries it out.", "posters/t01.jpg"], ["first", "Our first implant: replacing a segment of a shortened fibula to bring the ankle back into line.", "posters/t02.jpg"], ["weight", "A titanium implant in the bone that carries every step, and why it's full of holes.", "posters/t03.jpg"], ["gyroid", "An implant in the lower tibia, where tendons glide over the metal.", "posters/t04.jpg"], ["carrier", "A bioactive filling that helps bone grow into the lattice.", "posters/t05.jpg"], ["peek", "Printing PEEK skull implants inside the hospital.", "posters/t06.jpg"], ["splint", "Printed splints for wrist and hand fractures.", "posters/t07.jpg"], ["xr", "Following a surgical plan where there's no bone to rest a guide on.", "posters/t08.jpg"], ["shape", "An implant that could go in folded and open up inside the bone.", "posters/t09.jpg"]],DIY=[["making", "Six years at the wheel, after a thin wall and a good glaze.", "posters/tcup.jpg", "Clay", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z\"/><path d=\"M17 10h1.5a2.5 2.5 0 0 1 0 5H17\"/><path d=\"M9 3.5c0 1 1 1 1 2M12.5 3.5c0 1 1 1 1 2\"/></svg>"], ["wine", "Six wine cups, and why I'm glad they're not identical.", "posters/twine.jpg", "Clay", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8.08 5.06L6.67 13.74A5.40 5.40 0 1 0 17.33 13.74L15.92 5.06z\"/></svg>"], ["ramen", "I can't make ramen. I can make the bowl.", "posters/tramen.jpg", "Clay", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11h18c0 5-4 8.5-9 8.5S3 16 3 11z\"/><path d=\"M9.5 21.5h5\"/><path d=\"M13.5 11L18.5 3M16 11l4.5-6.5\"/><path d=\"M6.5 4c0 1.2 1 1.2 1 2.4M9.8 4c0 1.2 1 1.2 1 2.4\"/></svg>"], ["table", "A hallway table in African walnut, where every cut is final.", "posters/twood.jpg", "Wood", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 6.5h20M4.5 9.5h15M7 6.5v3M17 6.5v3M5.5 9.5V21M18.5 9.5V21\"/></svg>"], ["ctable", "One table for eating, working and resting, in a small living room.", "posters/tctable.jpg", "Steel and wood", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 5.5h11\" stroke-width=\"3\"/><path d=\"M7 4.5V19.5h11\"/></svg>"], ["cookies", "On the seventh day, God rested. With coffee, and these.", "posters/tcookies.jpg", "Dough", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13.4 4.1A8 8 0 1 0 19.9 10.6A3 3 0 0 1 16.2 7.8A3 3 0 0 1 13.4 4.1z\"/><circle cx=\"9\" cy=\"10\" r=\"1.1\" style=\"fill:currentColor;stroke:none\"/><circle cx=\"13\" cy=\"13\" r=\"1.1\" style=\"fill:currentColor;stroke:none\"/><circle cx=\"9.5\" cy=\"15.8\" r=\"1.1\" style=\"fill:currentColor;stroke:none\"/><circle cx=\"15.6\" cy=\"16.4\" r=\"1.1\" style=\"fill:currentColor;stroke:none\"/></svg>"]];
  const icon=id=>{const t=document.querySelector('nav a.tool[href="#'+id+'"] svg');return t?t.outerHTML:''};
  const sec=id=>document.getElementById(id);
  const q=id=>sec(id).querySelector('h2').innerHTML.trim();
@@ -1074,6 +1144,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)re
   li.innerHTML='<button class="qrow" data-id="'+id+'"><span class="dot">'+(ic||icon(id))+'</span><span><span class="n">'+n+'</span><div class="qq">'+q(id)+'</div><div class="a">'+a+'</div></span><img class="th" src="'+th+'" alt="" loading="lazy"></button>';ol.appendChild(li)};
  ROWS.forEach(([id,a,th],k)=>row(olP,id,a,th,(k===7||k===8)?'open-q'+(k===7?' first-open':''):'',num(id)));
  DIY.forEach(([id,a,th,lab,ic])=>row(olD,id,a,th,'',lab,ic));
+ olD.insertAdjacentHTML('beforeend','<li class="ig"><a href="https://www.instagram.com/goldeneran/" target="_blank" rel="noopener">More on Instagram →</a></li>');
  const sm=document.getElementById('map');sm.parentNode.insertBefore(map,sm);
  // the tree: one trunk that splits into two branches and joins again at the end
  const split=map.querySelector('.split'),svg=split.querySelector('svg.tree');
@@ -1096,7 +1167,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)re
   document.getElementById('ovPos').textContent=(side?'At home · ':'')+(i+1)+' / '+L.length;
   document.getElementById('ovPrev').disabled=i===0;document.getElementById('ovNext').disabled=i===L.length-1;
   const f=document.getElementById('ovFoot');if(i<L.length-1){const n=L[i+1];f.style.display='';f.innerHTML='<small>'+(side?'Next':'Next question')+'</small>'+(num(n)?num(n)+' · ':'')+q(n)+' →';f.onclick=()=>show(n,'replace')}else{f.style.display='';f.innerHTML='<small>Back</small>All questions →';f.onclick=close}
-  ov.classList.add('open');document.body.classList.add('lock');ov.scrollTop=0;
+  ov.classList.add('open');document.body.classList.add('lock');ov.scrollTop=0;if(window.gcHit)gcHit('/case/'+id,q(id).replace(/<[^>]+>/g,''));
   if(push==='push'){history.pushState({ov:id},'','#'+id);pushed=true}else if(push==='replace'){history.replaceState({ov:id},'','#'+id)}}
  function hide(){ov.classList.remove('open');document.body.classList.remove('lock');cur=null;setTimeout(()=>{if(!cur)body.querySelectorAll(':scope>section').forEach(s=>s.classList.remove('cur'))},320)}
  function close(){if(pushed){pushed=false;history.back()}else{hide();history.replaceState(null,'',location.pathname+location.search)}}
